@@ -751,15 +751,16 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
       z-index: 2000;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       opacity: 0;
       transition: opacity 0.25s ease;
+      overflow-y: auto;
     }
 
     .modal-overlay.active {
@@ -777,6 +778,10 @@
       box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
       position: relative;
       overflow: hidden;
+      max-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+      margin: auto;
       animation: modalSlide 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
       transition: max-width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       -webkit-font-smoothing: antialiased;
@@ -872,6 +877,7 @@
     .modal-body {
       padding: 24px 26px;
       position: relative;
+      overflow-y: auto;
     }
 
     .step-view {
@@ -1287,178 +1293,186 @@
       transform: translateY(-2px);
     }
     .modal-payment-content {
-      max-width: 520px;
+      max-width: 490px;
+    }
+    .modal-payment-content .modal-top-bar {
+      padding: 12px 18px;
+    }
+    .modal-payment-content .modal-body {
+      padding: 14px 18px;
+    }
+    .modal-payment-content .modal-bottom-info {
+      padding: 8px 18px;
     }
     .payment-badge-wompi {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       color: #1d4ed8;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.70rem;
       font-weight: 800;
       letter-spacing: 0.5px;
     }
-    .plan-selector-grid {
+    /* Selector de 3 opciones en 1 sola fila horizontal */
+    .payment-plan-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 11px;
     }
-    .plan-option-card {
+    .plan-switch-btn {
       border: 1.5px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 9px;
+      padding: 7px 5px;
       cursor: pointer;
       background: #ffffff;
       transition: all 0.2s ease;
-      position: relative;
-      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
-    .plan-option-card:hover {
+    .plan-switch-btn:hover {
       border-color: #3b82f6;
       background: #f8fafc;
     }
-    .plan-option-card.selected {
+    .plan-switch-btn.active {
       border-color: #2563eb;
       background: #eff6ff;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
     }
-    .plan-card-tag {
-      font-size: 0.68rem;
+    .plan-switch-tag {
+      font-size: 0.62rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-      display: inline-block;
+      letter-spacing: 0.4px;
+      margin-bottom: 1px;
     }
     .tag-quincenal { color: #d97706; }
     .tag-mensual { color: #0284c7; }
     .tag-custom { color: #7c3aed; }
-    .plan-card-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.25;
-      margin-bottom: 4px;
-      font-family: var(--font-heading);
-    }
-    .plan-card-price {
-      font-size: 1.08rem;
+    .plan-switch-price {
+      font-size: 0.95rem;
       font-weight: 900;
-      color: #1e293b;
+      color: #0f172a;
       font-family: var(--font-heading);
+      line-height: 1.2;
     }
-    .plan-card-sub {
-      font-size: 0.72rem;
+    .plan-switch-desc {
+      font-size: 0.65rem;
       color: #64748b;
-    }
-    .payment-full-span {
-      grid-column: 1 / -1;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-top: 1px;
     }
     .payment-form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 11px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .payment-input-group {
-      margin-bottom: 11px;
+      margin-bottom: 8px;
       text-align: left;
     }
     .payment-label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #1e293b;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       font-family: var(--font-body);
     }
     .payment-input {
       width: 100%;
-      padding: 9px 12px;
+      padding: 7px 10px;
       border: 1.5px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 0.88rem;
+      border-radius: 7px;
+      font-size: 0.84rem;
       color: #0f172a;
       outline: none;
       transition: all 0.2s;
       font-family: var(--font-body);
       background: #ffffff;
+      height: 35px;
+      box-sizing: border-box;
     }
     .payment-input:focus {
       border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.15);
     }
     .payment-summary-box {
       background: #f8fafc;
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      border-radius: 9px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
     }
     .summary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: #475569;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .summary-row.total-pay {
       border-top: 1px solid #e2e8f0;
-      padding-top: 8px;
-      margin-top: 6px;
-      font-size: 1.02rem;
+      padding-top: 5px;
+      margin-top: 4px;
+      font-size: 0.95rem;
       font-weight: 900;
       color: #0f172a;
     }
     .summary-row.total-pay span:last-child {
       color: #1d4ed8;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
     }
     .wompi-submit-btn {
       width: 100%;
       background: linear-gradient(135deg, #1d4ed8, #2563eb);
       color: #ffffff;
       border: none;
-      border-radius: 10px;
-      padding: 13px 18px;
-      font-size: 0.95rem;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.90rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+      gap: 8px;
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.28);
       transition: all 0.2s ease;
       font-family: var(--font-heading);
     }
     .wompi-submit-btn:hover {
       background: linear-gradient(135deg, #1e40af, #1d4ed8);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
     }
     .accepted-methods-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 6px;
+      margin-top: 8px;
       color: #64748b;
-      font-size: 0.74rem;
+      font-size: 0.70rem;
       flex-wrap: wrap;
     }
     .method-pill {
       background: #f1f5f9;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
       font-weight: 700;
       color: #334155;
+      font-size: 0.68rem;
       display: inline-flex;
       align-items: center;
       gap: 3px;
@@ -2417,10 +2431,10 @@
   <div id="modalPagos" class="modal-overlay" onclick="cerrarModalPagosFondo(event)">
     <div class="modal-content modal-payment-content" onclick="event.stopPropagation()">
       
-      <!-- Top Bar -->
+      <!-- Top Bar Compacto -->
       <div class="modal-top-bar">
         <div class="modal-brand">
-          <div class="modal-shield-icon">
+          <div class="modal-shield-icon" style="width:32px; height:32px;">
             <svg viewBox="0 0 120 120" width="100%" height="100%">
               <defs>
                 <linearGradient id="payShieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2439,121 +2453,115 @@
             </svg>
           </div>
           <div class="modal-brand-titles">
-            <h3>DC ASESORÍAS</h3>
-            <p>ZONA DE PAGOS SEGUROS</p>
+            <h3 style="font-size:1.05rem;">DC ASESORÍAS</h3>
+            <p style="font-size:0.65rem;">ZONA DE PAGOS SEGUROS</p>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="payment-badge-wompi"><i class="fa-solid fa-shield-halved"></i> Wompi</span>
-          <button class="modal-close-btn" onclick="closePaymentModal()" title="Cerrar ventana">
+          <button class="modal-close-btn" style="width:30px; height:30px; font-size:0.85rem;" onclick="closePaymentModal()" title="Cerrar ventana">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
       </div>
 
-      <!-- Body -->
-      <div class="modal-body" style="padding: 18px 22px;">
+      <!-- Body Compacto y Adaptable -->
+      <div class="modal-body">
         <form id="formPagoWompi" onsubmit="ejecutarPagoWompi(event)">
           
-          <div style="margin-bottom: 12px;">
-            <label class="payment-label">Selecciona el concepto de pago:</label>
-            <div class="plan-selector-grid">
+          <!-- Selector de 3 Opciones en 1 Sola Fila -->
+          <div style="margin-bottom: 9px;">
+            <label class="payment-label">Concepto a liquidar:</label>
+            <div class="payment-plan-switcher">
               
-              <!-- Plan 1: Quincenal BPO -->
-              <div class="plan-option-card selected" id="cardPlanQuincenal" onclick="seleccionarPlanPago('quincenal', 475000, 'Cuota Quincenal de Servicio Integral BPO + Cloud')">
-                <span class="plan-card-tag tag-quincenal">Pago Quincenal</span>
-                <div class="plan-card-title">Gestión + Cloud</div>
-                <div class="plan-card-price">$ 475.000</div>
-                <div class="plan-card-sub">Honorarios + Software</div>
-              </div>
+              <!-- Opción 1: Quincenal -->
+              <button type="button" class="plan-switch-btn active" id="btnPlanQuincenal" onclick="seleccionarPlanPago('quincenal', 475000, 'Cuota Quincenal de Servicio Integral BPO + Cloud')">
+                <span class="plan-switch-tag tag-quincenal">Pago Quincenal</span>
+                <span class="plan-switch-price">$ 475.000</span>
+                <span class="plan-switch-desc">Gestión + Cloud</span>
+              </button>
 
-              <!-- Plan 2: Mensual Cloud -->
-              <div class="plan-option-card" id="cardPlanMensual" onclick="seleccionarPlanPago('mensual', 150000, 'Licencia Mensual Plataforma Cloud (Autoservicio)')">
-                <span class="plan-card-tag tag-mensual">Pago Mensual</span>
-                <div class="plan-card-title">Solo Plataforma</div>
-                <div class="plan-card-price">$ 150.000</div>
-                <div class="plan-card-sub">Licencia Cloud 30 días</div>
-              </div>
+              <!-- Opción 2: Mensual -->
+              <button type="button" class="plan-switch-btn" id="btnPlanMensual" onclick="seleccionarPlanPago('mensual', 150000, 'Licencia Mensual Plataforma Cloud (Autoservicio)')">
+                <span class="plan-switch-tag tag-mensual">Pago Mensual</span>
+                <span class="plan-switch-price">$ 150.000</span>
+                <span class="plan-switch-desc">Solo Software</span>
+              </button>
 
-              <!-- Plan 3: Personalizado / Cuenta de Cobro -->
-              <div class="plan-option-card payment-full-span" id="cardPlanCustom" onclick="seleccionarPlanPago('custom', 0, 'Pago de Cuenta de Cobro / Valor Personalizado')">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <div>
-                    <span class="plan-card-tag tag-custom">Valor Acordado</span>
-                    <div class="plan-card-title" style="margin:0;">Cuenta de Cobro / Valor Específico</div>
-                  </div>
-                  <span style="font-size:0.75rem; color:#64748b;">Digitar monto <i class="fa-solid fa-pen-to-square"></i></span>
-                </div>
-              </div>
+              <!-- Opción 3: Personalizado -->
+              <button type="button" class="plan-switch-btn" id="btnPlanCustom" onclick="seleccionarPlanPago('custom', 0, 'Pago de Cuenta de Cobro / Valor Personalizado')">
+                <span class="plan-switch-tag tag-custom">Valor Acordado</span>
+                <span class="plan-switch-price">Personalizado</span>
+                <span class="plan-switch-desc">Cuenta de Cobro</span>
+              </button>
 
             </div>
           </div>
 
           <!-- Campo de valor personalizado (solo si elige custom) -->
           <div class="payment-input-group" id="grupoValorCustom" style="display: none;">
-            <label class="payment-label">Valor exacto a pagar (COP):</label>
+            <label class="payment-label">Digita el monto exacto a pagar (COP):</label>
             <input type="number" id="inputValorCustom" class="payment-input" placeholder="Ej: 350000" min="10000" step="1000" oninput="actualizarTotalCustom()">
           </div>
 
-          <!-- Plataforma asociada -->
-          <div class="payment-input-group" id="grupoPlataformaSelect">
-            <label class="payment-label">Plataforma o Servicio asociado:</label>
-            <select id="selectPlataformaPago" class="payment-input">
-              <option value="DC RestoData">DC RestoData (Restaurantes & Bares)</option>
-              <option value="DC Piscícola">DC Piscícola (Acuicultura)</option>
-              <option value="DC Procesos">DC Procesos (Planta & Desposte)</option>
-              <option value="DC Enrutador">DC Enrutador (Rutas & Logística)</option>
-              <option value="Servidor POS">Servidor POS (DC Monitor)</option>
-              <option value="Servicio BPO General">Asesoría / Consultoría Integral</option>
-            </select>
+          <!-- Fila 1: Plataforma y Empresa -->
+          <div class="payment-form-row">
+            <div class="payment-input-group" style="margin-bottom:0;">
+              <label class="payment-label">Plataforma / Servicio:</label>
+              <select id="selectPlataformaPago" class="payment-input">
+                <option value="DC RestoData">DC RestoData (Gastronomía)</option>
+                <option value="DC Piscícola">DC Piscícola (Acuícola)</option>
+                <option value="DC Procesos">DC Procesos (Planta)</option>
+                <option value="DC Enrutador">DC Enrutador (Rutas)</option>
+                <option value="Servidor POS">Servidor POS (DC Monitor)</option>
+                <option value="Asesoría Integral">Asesoría / Consultoría</option>
+              </select>
+            </div>
+            <div class="payment-input-group" style="margin-bottom:0;">
+              <label class="payment-label">Empresa / Negocio:</label>
+              <input type="text" id="pagoNombre" class="payment-input" placeholder="Nombre comercial" required>
+            </div>
           </div>
 
-          <!-- Datos del Pagador -->
+          <!-- Fila 2: NIT y Teléfono -->
           <div class="payment-form-row">
-            <div>
-              <label class="payment-label">Empresa / Razón Social:</label>
-              <input type="text" id="pagoNombre" class="payment-input" placeholder="Nombre de tu negocio" required>
-            </div>
-            <div>
+            <div class="payment-input-group" style="margin-bottom:0;">
               <label class="payment-label">NIT o Cédula:</label>
               <input type="text" id="pagoDoc" class="payment-input" placeholder="Ej: 900123456-7" required>
             </div>
-          </div>
-
-          <div class="payment-form-row">
-            <div>
-              <label class="payment-label">Correo para Comprobante:</label>
-              <input type="email" id="pagoEmail" class="payment-input" placeholder="correo@empresa.com" required>
-            </div>
-            <div>
-              <label class="payment-label">Celular / WhatsApp:</label>
+            <div class="payment-input-group" style="margin-bottom:0;">
+              <label class="payment-label">WhatsApp / Celular:</label>
               <input type="tel" id="pagoTel" class="payment-input" placeholder="300 123 4567" required>
             </div>
           </div>
 
-          <!-- Resumen de liquidación -->
+          <!-- Fila 3: Correo (ancho completo) -->
+          <div class="payment-input-group">
+            <label class="payment-label">Correo electrónico (para comprobante oficial):</label>
+            <input type="email" id="pagoEmail" class="payment-input" placeholder="administracion@empresa.com" required>
+          </div>
+
+          <!-- Resumen de liquidación compacto -->
           <div class="payment-summary-box">
             <div class="summary-row">
-              <span>Concepto:</span>
-              <strong id="summaryConceptoText">Cuota Quincenal de Servicio Integral BPO + Cloud</strong>
-            </div>
-            <div class="summary-row">
-              <span>Pasarela de pago:</span>
-              <span><i class="fa-solid fa-lock" style="color:#059669;"></i> Wompi (Bancolombia)</span>
+              <span id="summaryConceptoText" style="font-weight:600; color:#334155; font-size:0.75rem;">Cuota Quincenal de Servicio Integral BPO + Cloud</span>
+              <span style="font-size:0.70rem; color:#1d4ed8; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Wompi Bancolombia</span>
             </div>
             <div class="summary-row total-pay">
-              <span>Total a Pagar:</span>
+              <span>Total a Liquidar:</span>
               <span id="summaryTotalText">$ 475.000 COP</span>
             </div>
           </div>
 
+          <!-- Botón de Pago Wompi -->
           <button type="submit" class="wompi-submit-btn" id="btnPagarWompi">
             <i class="fa-solid fa-lock"></i>
-            <span>Pagar con Wompi (Nequi / PSE / Tarjeta)</span>
+            <span>Pagar con Wompi (Nequi / Bancolombia / PSE / Tarjeta)</span>
           </button>
 
+          <!-- Badges de medios aceptados -->
           <div class="accepted-methods-bar">
-            <span>Medios aceptados:</span>
+            <span>Aceptamos:</span>
             <span class="method-pill"><i class="fa-solid fa-bolt" style="color:#e11d48;"></i> Nequi</span>
             <span class="method-pill"><i class="fa-solid fa-building-columns" style="color:#0284c7;"></i> Bancolombia</span>
             <span class="method-pill">PSE</span>
@@ -2563,7 +2571,7 @@
         </form>
       </div>
 
-      <!-- Bottom bar -->
+      <!-- Bottom Bar Compacto -->
       <div class="modal-bottom-info">
         <span><i class="fa-solid fa-shield-halved" style="color:#059669;"></i> Transacción Segura SSL 256-bit</span>
         <a href="https://wa.me/573165443285?text=Hola%20DC%20Asesor%C3%ADas,%20tengo%20una%20duda%20sobre%20mi%20pago%20en%20Wompi" target="_blank">
@@ -2811,25 +2819,25 @@
       pagoActual.tipo = tipo;
       pagoActual.concepto = concepto;
 
-      const cardQ = document.getElementById('cardPlanQuincenal');
-      const cardM = document.getElementById('cardPlanMensual');
-      const cardC = document.getElementById('cardPlanCustom');
-      if (cardQ) cardQ.classList.remove('selected');
-      if (cardM) cardM.classList.remove('selected');
-      if (cardC) cardC.classList.remove('selected');
+      const btnQ = document.getElementById('btnPlanQuincenal');
+      const btnM = document.getElementById('btnPlanMensual');
+      const btnC = document.getElementById('btnPlanCustom');
+      if (btnQ) btnQ.classList.remove('active');
+      if (btnM) btnM.classList.remove('active');
+      if (btnC) btnC.classList.remove('active');
 
       const grupoCustom = document.getElementById('grupoValorCustom');
 
       if (tipo === 'quincenal') {
-        if (cardQ) cardQ.classList.add('selected');
+        if (btnQ) btnQ.classList.add('active');
         if (grupoCustom) grupoCustom.style.display = 'none';
         pagoActual.monto = 475000;
       } else if (tipo === 'mensual') {
-        if (cardM) cardM.classList.add('selected');
+        if (btnM) btnM.classList.add('active');
         if (grupoCustom) grupoCustom.style.display = 'none';
         pagoActual.monto = 150000;
       } else if (tipo === 'custom') {
-        if (cardC) cardC.classList.add('selected');
+        if (btnC) btnC.classList.add('active');
         if (grupoCustom) grupoCustom.style.display = 'block';
         const valInput = document.getElementById('inputValorCustom');
         pagoActual.monto = Number(valInput.value) || 0;
