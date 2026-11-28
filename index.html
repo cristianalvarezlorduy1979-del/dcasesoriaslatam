@@ -1491,6 +1491,209 @@
       border-color: #94a3b8;
     }
 
+    /* ======================================================================
+       ESTILOS: FLUJO INTELIGENTE DE PAGOS POR NIT (DC ASESORÍAS)
+       ====================================================================== */
+    .pago-step-wrapper {
+      animation: fadeIn 0.22s ease-in-out;
+    }
+    .nit-lookup-container {
+      text-align: center;
+      padding: 4px 2px 2px 2px;
+    }
+    .nit-lookup-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+      font-family: var(--font-heading);
+    }
+    .nit-lookup-subtitle {
+      font-size: 0.77rem;
+      color: #64748b;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+    .nit-input-box {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .nit-search-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: var(--font-heading);
+      letter-spacing: 0.3px;
+    }
+    .nit-search-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .btn-consultar-nit {
+      height: 40px;
+      padding: 0 16px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: var(--font-heading);
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .btn-consultar-nit:hover {
+      background: linear-gradient(135deg, #1e40af, #1d4ed8);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .nit-feedback-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      text-align: left;
+      font-size: 0.75rem;
+      color: #92400e;
+      line-height: 1.4;
+    }
+    .nit-feedback-box.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    .btn-form-manual-sm {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 5px;
+      display: inline-block;
+      transition: all 0.15s;
+    }
+    .btn-form-manual-sm:hover {
+      background: #fde68a;
+      color: #78350f;
+    }
+    .nit-manual-link {
+      display: inline-block;
+      font-size: 0.74rem;
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 4px;
+      transition: color 0.15s;
+    }
+    .nit-manual-link:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+    .btn-back-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #64748b;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 9px;
+      transition: color 0.15s;
+    }
+    .btn-back-step:hover {
+      color: #0f172a;
+    }
+    .client-found-card {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.07);
+      text-align: left;
+    }
+    .client-found-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 7px;
+    }
+    .client-found-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #0f172a;
+      font-family: var(--font-heading);
+      line-height: 1.2;
+    }
+    .client-found-nit {
+      display: inline-block;
+      font-size: 0.69rem;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .client-found-platform-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+      white-space: nowrap;
+    }
+    .client-tariff-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .client-tariff-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .client-tariff-sub {
+      font-size: 0.67rem;
+      color: #64748b;
+    }
+    .client-tariff-amount {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #1d4ed8;
+      font-family: var(--font-heading);
+      letter-spacing: -0.4px;
+    }
+
     @media (max-width: 680px) {
       .modal-content {
         max-width: 95%;
@@ -2490,106 +2693,155 @@
 
       <!-- Body Compacto y Adaptable -->
       <div class="modal-body">
-        <form id="formPagoWompi" onsubmit="ejecutarPagoWompi(event)">
-          
-          <!-- Selector de 3 Opciones en 1 Sola Fila -->
-          <div style="margin-bottom: 8px;">
-            <label class="payment-label">Concepto a liquidar:</label>
-            <div class="payment-plan-switcher">
+
+        <!-- ==========================================
+             PASO 1: Consulta por NIT / Cédula
+             ========================================== -->
+        <div id="stepPagoLookup" class="pago-step-wrapper">
+          <div class="nit-lookup-container">
+            <h4 class="nit-lookup-title">Consulta de Cuenta y Tarifa</h4>
+            <p class="nit-lookup-subtitle">Digita el NIT o Cédula de tu negocio para liquidar automáticamente el valor acordado de tus servicios:</p>
+
+            <form onsubmit="handleConsultarNit(event)">
+              <div class="nit-input-box">
+                <input type="text" id="inputNitLookup" class="nit-search-input" placeholder="Ej: 901234567 o 901.234.567-1" autocomplete="off" required>
+                <button type="submit" class="btn-consultar-nit" id="btnBuscarNit">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span>Consultar</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Feedback de error si no se encuentra -->
+            <div id="nitSearchFeedback" class="nit-feedback-box">
+              <div style="font-weight:800; margin-bottom:2px;"><i class="fa-solid fa-circle-exclamation"></i> NIT no registrado en base automática</div>
+              <span>No encontramos cobros automáticos para este número. Puedes verificar los dígitos o continuar mediante el formulario libre.</span>
+              <div style="margin-top:6px;">
+                <button type="button" class="btn-form-manual-sm" onclick="mostrarPasoPago('manual')">
+                  <i class="fa-solid fa-pen-to-square"></i> Continuar con formulario libre →
+                </button>
+              </div>
+            </div>
+
+            <div style="margin: 10px 0 4px 0;">
+              <span style="font-size:0.75rem; color:#64748b;">¿Cliente nuevo o deseas pagar un monto personalizado?</span><br>
+              <a href="javascript:void(0)" class="nit-manual-link" onclick="mostrarPasoPago('manual')">
+                <i class="fa-solid fa-pen-to-square"></i> Pagar con formulario libre
+              </a>
+            </div>
+
+            <!-- Logos Oficiales de Medios Aceptados -->
+            <div class="payment-logos-strip" style="margin-top: 14px;">
+              <span style="font-size:0.66rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
               
-              <!-- Opción 1: Quincenal -->
-              <button type="button" class="plan-switch-btn active" id="btnPlanQuincenal" onclick="seleccionarPlanPago('quincenal', 475000, 'Cuota Quincenal de Servicio Integral BPO + Cloud')">
-                <span class="plan-switch-tag tag-quincenal">Pago Quincenal</span>
-                <span class="plan-switch-price">$ 475.000</span>
-                <span class="plan-switch-desc">Gestión + Cloud</span>
-              </button>
+              <!-- Nequi -->
+              <div class="pay-logo-badge" title="Nequi (Disponible vía Wompi)">
+                <svg viewBox="0 0 62 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="62" height="20" rx="3.5" fill="#20002A"/>
+                  <path d="M6 5.5h2.8l4.4 5.8V5.5h2.2v9h-2.8L8.2 8.7v5.8H6v-9z" fill="#FF007A"/>
+                  <text x="18" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" letter-spacing="-0.2">nequi</text>
+                </svg>
+              </div>
 
-              <!-- Opción 2: Mensual -->
-              <button type="button" class="plan-switch-btn" id="btnPlanMensual" onclick="seleccionarPlanPago('mensual', 150000, 'Licencia Mensual Plataforma Cloud (Autoservicio)')">
-                <span class="plan-switch-tag tag-mensual">Pago Mensual</span>
-                <span class="plan-switch-price">$ 150.000</span>
-                <span class="plan-switch-desc">Solo Software</span>
-              </button>
+              <!-- Bancolombia -->
+              <div class="pay-logo-badge" title="Botón y Transferencia Bancolombia">
+                <svg viewBox="0 0 88 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="88" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                  <path d="M4 14c2-3.8 5-6 8-6 2.2 0 4 1 5 2.6-1.6 1.4-3.6 2-5.8 2-2.7 0-5.2-.9-7.2-2.4z" fill="#FDDA24"/>
+                  <path d="M7 6c2.2 0 4.2.7 6 2-1 1.6-2.6 2.6-4.6 2.6-2.2 0-4-.9-5.4-2.4C4.2 7 5.5 6 7 6z" fill="#004481"/>
+                  <path d="M11 14.5c2.2 0 4-.7 5.4-2-.7 1.6-2.2 2.6-4 2.6-1.8 0-3.4-.7-4.5-1.8.7.7 2 1.2 3.1 1.2z" fill="#ED1C24"/>
+                  <text x="21" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="9" fill="#002b49" letter-spacing="-0.2">Bancolombia</text>
+                </svg>
+              </div>
 
-              <!-- Opción 3: Personalizado -->
-              <button type="button" class="plan-switch-btn" id="btnPlanCustom" onclick="seleccionarPlanPago('custom', 0, 'Pago de Cuenta de Cobro / Valor Personalizado')">
-                <span class="plan-switch-tag tag-custom">Valor Acordado</span>
-                <span class="plan-switch-price">Personalizado</span>
-                <span class="plan-switch-desc">Cuenta de Cobro</span>
-              </button>
+              <!-- PSE -->
+              <div class="pay-logo-badge" title="PSE - Débito desde cualquier banco de Colombia">
+                <svg viewBox="0 0 50 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="50" height="20" rx="3.5" fill="#002D72"/>
+                  <circle cx="9" cy="10" r="6.5" fill="#0056B3" stroke="#FFD100" stroke-width="1.2"/>
+                  <path d="M5.5 10l2.5-2.5v2h4v1h-4v2l-2.5-2.5z" fill="#FFD100"/>
+                  <text x="18" y="14" font-family="'Montserrat', sans-serif" font-weight="900" font-size="10" fill="#FFD100" letter-spacing="0.4">PSE</text>
+                </svg>
+              </div>
+
+              <!-- Wompi -->
+              <div class="pay-logo-badge" title="Wompi Bancolombia">
+                <svg viewBox="0 0 64 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="64" height="20" rx="3.5" fill="#002B49"/>
+                  <circle cx="8" cy="10" r="3.5" fill="#00C389"/>
+                  <text x="14" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9" fill="#FFFFFF" letter-spacing="-0.2">wompi</text>
+                  <circle cx="53" cy="10" r="2" fill="#FF4F40"/>
+                  <circle cx="58" cy="10" r="2" fill="#FFD100"/>
+                </svg>
+              </div>
+
+              <!-- Tarjetas -->
+              <div class="pay-logo-badge" title="Tarjetas de Crédito y Débito Visa / Mastercard">
+                <svg viewBox="0 0 44 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="44" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                  <circle cx="15" cy="10" r="5" fill="#EB001B"/>
+                  <circle cx="21" cy="10" r="5" fill="#F79E1B" fill-opacity="0.88"/>
+                  <text x="28" y="13" font-family="'Montserrat', sans-serif" font-weight="900" font-size="7" fill="#1A1F71" font-style="italic">VISA</text>
+                </svg>
+              </div>
 
             </div>
+
           </div>
+        </div>
 
-          <!-- Campo de valor personalizado (solo si elige custom) -->
-          <div class="payment-input-group" id="grupoValorCustom" style="display: none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:5px 8px; margin-bottom:7px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-              <label class="payment-label" style="margin:0; font-size:0.70rem; color:#7c3aed;">Monto acordado a pagar (COP):</label>
-              <span style="font-size:0.65rem; color:#64748b;">Mínimo $10.000</span>
-            </div>
-            <input type="number" id="inputValorCustom" class="payment-input" style="height:28px; font-weight:700;" placeholder="Digita el valor en pesos (ej: 350000)" min="10000" step="1000" oninput="actualizarTotalCustom()">
-          </div>
-
-          <!-- Fila 1: Plataforma y Empresa -->
-          <div class="payment-form-row">
-            <div class="payment-input-group" style="margin-bottom:0;">
-              <label class="payment-label">Plataforma / Servicio:</label>
-              <select id="selectPlataformaPago" class="payment-input">
-                <option value="DC RestoData">DC RestoData (Gastronomía)</option>
-                <option value="DC Piscícola">DC Piscícola (Acuícola)</option>
-                <option value="DC Procesos">DC Procesos (Planta)</option>
-                <option value="DC Enrutador">DC Enrutador (Rutas)</option>
-                <option value="Servidor POS">Servidor POS (DC Monitor)</option>
-                <option value="Asesoría Integral">Asesoría / Consultoría</option>
-              </select>
-            </div>
-            <div class="payment-input-group" style="margin-bottom:0;">
-              <label class="payment-label">Empresa / Negocio:</label>
-              <input type="text" id="pagoNombre" class="payment-input" placeholder="Nombre comercial" required>
-            </div>
-          </div>
-
-          <!-- Fila 2: NIT y Teléfono -->
-          <div class="payment-form-row">
-            <div class="payment-input-group" style="margin-bottom:0;">
-              <label class="payment-label">NIT o Cédula:</label>
-              <input type="text" id="pagoDoc" class="payment-input" placeholder="Ej: 900123456-7" required>
-            </div>
-            <div class="payment-input-group" style="margin-bottom:0;">
-              <label class="payment-label">WhatsApp / Celular:</label>
-              <input type="tel" id="pagoTel" class="payment-input" placeholder="300 123 4567" required>
-            </div>
-          </div>
-
-          <!-- Fila 3: Correo (ancho completo) -->
-          <div class="payment-input-group" style="margin-bottom:7px;">
-            <label class="payment-label">Correo electrónico (para comprobante oficial):</label>
-            <input type="email" id="pagoEmail" class="payment-input" placeholder="administracion@empresa.com" required>
-          </div>
-
-          <!-- Resumen de liquidación compacto -->
-          <div class="payment-summary-box">
-            <div class="summary-row">
-              <span id="summaryConceptoText" style="font-weight:600; color:#334155; font-size:0.73rem;">Cuota Quincenal de Servicio Integral BPO + Cloud</span>
-              <span style="font-size:0.68rem; color:#1d4ed8; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Wompi Bancolombia</span>
-            </div>
-            <div class="summary-row total-pay">
-              <span>Total a Liquidar:</span>
-              <span id="summaryTotalText">$ 475.000 COP</span>
-            </div>
-          </div>
-
-          <!-- Botón de Pago Wompi -->
-          <button type="submit" class="wompi-submit-btn" id="btnPagarWompi">
-            <i class="fa-solid fa-lock"></i>
-            <span>Pagar con Wompi (Nequi / Bancolombia / PSE / Tarjeta)</span>
+        <!-- ==========================================
+             PASO 2: Empresa Encontrada con Tarifa
+             ========================================== -->
+        <div id="stepPagoFound" class="pago-step-wrapper" style="display: none;">
+          <button type="button" class="btn-back-step" onclick="mostrarPasoPago('lookup')">
+            <i class="fa-solid fa-arrow-left"></i> Consultar otro NIT
           </button>
+
+          <!-- Tarjeta de la Empresa -->
+          <div class="client-found-card">
+            <div class="client-found-header">
+              <div>
+                <div class="client-found-name" id="foundClientName">Restaurante Siga La Granja</div>
+                <div class="client-found-nit" id="foundClientNit">NIT: 901.234.567-1</div>
+              </div>
+              <span class="client-found-platform-badge" id="foundClientPlatform">DC RestoData</span>
+            </div>
+
+            <!-- Caja de Tarifa Acordada -->
+            <div class="client-tariff-box">
+              <div>
+                <div class="client-tariff-label" id="foundClientFrecuencia">Pago Quincenal Acordado</div>
+                <div class="client-tariff-sub" id="foundClientConcepto">Servicio Integral BPO + Cloud</div>
+              </div>
+              <div class="client-tariff-amount" id="foundClientMonto">$ 475.000 COP</div>
+            </div>
+
+            <!-- Campos de confirmación de comprobante -->
+            <form id="formFoundClientPay" onsubmit="ejecutarPagoClienteEncontrado(event)">
+              <div class="payment-form-row" style="margin-bottom: 7px;">
+                <div class="payment-input-group" style="margin-bottom:0;">
+                  <label class="payment-label">Correo para Comprobante:</label>
+                  <input type="email" id="foundClientEmail" class="payment-input" style="height:32px; font-size:0.80rem;" required>
+                </div>
+                <div class="payment-input-group" style="margin-bottom:0;">
+                  <label class="payment-label">WhatsApp de Contacto:</label>
+                  <input type="tel" id="foundClientTel" class="payment-input" style="height:32px; font-size:0.80rem;" required>
+                </div>
+              </div>
+
+              <!-- Botón Pagar con Wompi -->
+              <button type="submit" class="wompi-submit-btn" style="margin-top: 6px;">
+                <i class="fa-solid fa-lock"></i>
+                <span id="btnTextFoundPay">Pagar $ 475.000 con Wompi</span>
+              </button>
+            </form>
+          </div>
 
           <!-- Logos Oficiales de Medios Aceptados -->
           <div class="payment-logos-strip">
             <span style="font-size:0.66rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
             
-            <!-- Logo Nequi -->
             <div class="pay-logo-badge" title="Nequi (Disponible vía Wompi)">
               <svg viewBox="0 0 62 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="62" height="20" rx="3.5" fill="#20002A"/>
@@ -2598,7 +2850,6 @@
               </svg>
             </div>
 
-            <!-- Logo Bancolombia -->
             <div class="pay-logo-badge" title="Botón y Transferencia Bancolombia">
               <svg viewBox="0 0 88 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="88" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
@@ -2609,7 +2860,6 @@
               </svg>
             </div>
 
-            <!-- Logo PSE -->
             <div class="pay-logo-badge" title="PSE - Débito desde cualquier banco de Colombia">
               <svg viewBox="0 0 50 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="50" height="20" rx="3.5" fill="#002D72"/>
@@ -2619,7 +2869,6 @@
               </svg>
             </div>
 
-            <!-- Logo Wompi -->
             <div class="pay-logo-badge" title="Wompi Bancolombia">
               <svg viewBox="0 0 64 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="64" height="20" rx="3.5" fill="#002B49"/>
@@ -2630,7 +2879,6 @@
               </svg>
             </div>
 
-            <!-- Logo Tarjetas -->
             <div class="pay-logo-badge" title="Tarjetas de Crédito y Débito Visa / Mastercard">
               <svg viewBox="0 0 44 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="44" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
@@ -2639,10 +2887,167 @@
                 <text x="28" y="13" font-family="'Montserrat', sans-serif" font-weight="900" font-size="7" fill="#1A1F71" font-style="italic">VISA</text>
               </svg>
             </div>
-
           </div>
+        </div>
 
-        </form>
+        <!-- ==========================================
+             PASO 3: Formulario Libre / Manual
+             ========================================== -->
+        <div id="stepPagoManual" class="pago-step-wrapper" style="display: none;">
+          <button type="button" class="btn-back-step" onclick="mostrarPasoPago('lookup')">
+            <i class="fa-solid fa-arrow-left"></i> Volver a consultar por NIT
+          </button>
+
+          <form id="formPagoWompi" onsubmit="ejecutarPagoWompi(event)">
+            
+            <!-- Selector de 3 Opciones en 1 Sola Fila -->
+            <div style="margin-bottom: 8px;">
+              <label class="payment-label">Concepto a liquidar:</label>
+              <div class="payment-plan-switcher">
+                
+                <!-- Opción 1: Quincenal -->
+                <button type="button" class="plan-switch-btn active" id="btnPlanQuincenal" onclick="seleccionarPlanPago('quincenal', 475000, 'Cuota Quincenal de Servicio Integral BPO + Cloud')">
+                  <span class="plan-switch-tag tag-quincenal">Pago Quincenal</span>
+                  <span class="plan-switch-price">$ 475.000</span>
+                  <span class="plan-switch-desc">Gestión + Cloud</span>
+                </button>
+
+                <!-- Opción 2: Mensual -->
+                <button type="button" class="plan-switch-btn" id="btnPlanMensual" onclick="seleccionarPlanPago('mensual', 150000, 'Licencia Mensual Plataforma Cloud (Autoservicio)')">
+                  <span class="plan-switch-tag tag-mensual">Pago Mensual</span>
+                  <span class="plan-switch-price">$ 150.000</span>
+                  <span class="plan-switch-desc">Solo Software</span>
+                </button>
+
+                <!-- Opción 3: Personalizado -->
+                <button type="button" class="plan-switch-btn" id="btnPlanCustom" onclick="seleccionarPlanPago('custom', 0, 'Pago de Cuenta de Cobro / Valor Personalizado')">
+                  <span class="plan-switch-tag tag-custom">Valor Acordado</span>
+                  <span class="plan-switch-price">Personalizado</span>
+                  <span class="plan-switch-desc">Cuenta de Cobro</span>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- Campo de valor personalizado (solo si elige custom) -->
+            <div class="payment-input-group" id="grupoValorCustom" style="display: none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:5px 8px; margin-bottom:7px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <label class="payment-label" style="margin:0; font-size:0.70rem; color:#7c3aed;">Monto acordado a pagar (COP):</label>
+                <span style="font-size:0.65rem; color:#64748b;">Mínimo $10.000</span>
+              </div>
+              <input type="number" id="inputValorCustom" class="payment-input" style="height:28px; font-weight:700;" placeholder="Digita el valor en pesos (ej: 350000)" min="10000" step="1000" oninput="actualizarTotalCustom()">
+            </div>
+
+            <!-- Fila 1: Plataforma y Empresa -->
+            <div class="payment-form-row">
+              <div class="payment-input-group" style="margin-bottom:0;">
+                <label class="payment-label">Plataforma / Servicio:</label>
+                <select id="selectPlataformaPago" class="payment-input">
+                  <option value="DC RestoData">DC RestoData (Gastronomía)</option>
+                  <option value="DC Piscícola">DC Piscícola (Acuícola)</option>
+                  <option value="DC Procesos">DC Procesos (Planta)</option>
+                  <option value="DC Enrutador">DC Enrutador (Rutas)</option>
+                  <option value="Servidor POS">Servidor POS (DC Monitor)</option>
+                  <option value="Asesoría Integral">Asesoría / Consultoría</option>
+                </select>
+              </div>
+              <div class="payment-input-group" style="margin-bottom:0;">
+                <label class="payment-label">Empresa / Negocio:</label>
+                <input type="text" id="pagoNombre" class="payment-input" placeholder="Nombre comercial" required>
+              </div>
+            </div>
+
+            <!-- Fila 2: NIT y Teléfono -->
+            <div class="payment-form-row">
+              <div class="payment-input-group" style="margin-bottom:0;">
+                <label class="payment-label">NIT o Cédula:</label>
+                <input type="text" id="pagoDoc" class="payment-input" placeholder="Ej: 900123456-7" required>
+              </div>
+              <div class="payment-input-group" style="margin-bottom:0;">
+                <label class="payment-label">WhatsApp / Celular:</label>
+                <input type="tel" id="pagoTel" class="payment-input" placeholder="300 123 4567" required>
+              </div>
+            </div>
+
+            <!-- Fila 3: Correo (ancho completo) -->
+            <div class="payment-input-group" style="margin-bottom:7px;">
+              <label class="payment-label">Correo electrónico (para comprobante oficial):</label>
+              <input type="email" id="pagoEmail" class="payment-input" placeholder="administracion@empresa.com" required>
+            </div>
+
+            <!-- Resumen de liquidación compacto -->
+            <div class="payment-summary-box">
+              <div class="summary-row">
+                <span id="summaryConceptoText" style="font-weight:600; color:#334155; font-size:0.73rem;">Cuota Quincenal de Servicio Integral BPO + Cloud</span>
+                <span style="font-size:0.68rem; color:#1d4ed8; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Wompi Bancolombia</span>
+              </div>
+              <div class="summary-row total-pay">
+                <span>Total a Liquidar:</span>
+                <span id="summaryTotalText">$ 475.000 COP</span>
+              </div>
+            </div>
+
+            <!-- Botón de Pago Wompi -->
+            <button type="submit" class="wompi-submit-btn" id="btnPagarWompi">
+              <i class="fa-solid fa-lock"></i>
+              <span>Pagar con Wompi (Nequi / Bancolombia / PSE / Tarjeta)</span>
+            </button>
+
+            <!-- Logos Oficiales de Medios Aceptados -->
+            <div class="payment-logos-strip">
+              <span style="font-size:0.66rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
+              
+              <div class="pay-logo-badge" title="Nequi (Disponible vía Wompi)">
+                <svg viewBox="0 0 62 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="62" height="20" rx="3.5" fill="#20002A"/>
+                  <path d="M6 5.5h2.8l4.4 5.8V5.5h2.2v9h-2.8L8.2 8.7v5.8H6v-9z" fill="#FF007A"/>
+                  <text x="18" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" letter-spacing="-0.2">nequi</text>
+                </svg>
+              </div>
+
+              <div class="pay-logo-badge" title="Botón y Transferencia Bancolombia">
+                <svg viewBox="0 0 88 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="88" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                  <path d="M4 14c2-3.8 5-6 8-6 2.2 0 4 1 5 2.6-1.6 1.4-3.6 2-5.8 2-2.7 0-5.2-.9-7.2-2.4z" fill="#FDDA24"/>
+                  <path d="M7 6c2.2 0 4.2.7 6 2-1 1.6-2.6 2.6-4.6 2.6-2.2 0-4-.9-5.4-2.4C4.2 7 5.5 6 7 6z" fill="#004481"/>
+                  <path d="M11 14.5c2.2 0 4-.7 5.4-2-.7 1.6-2.2 2.6-4 2.6-1.8 0-3.4-.7-4.5-1.8.7.7 2 1.2 3.1 1.2z" fill="#ED1C24"/>
+                  <text x="21" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="9" fill="#002b49" letter-spacing="-0.2">Bancolombia</text>
+                </svg>
+              </div>
+
+              <div class="pay-logo-badge" title="PSE - Débito desde cualquier banco de Colombia">
+                <svg viewBox="0 0 50 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="50" height="20" rx="3.5" fill="#002D72"/>
+                  <circle cx="9" cy="10" r="6.5" fill="#0056B3" stroke="#FFD100" stroke-width="1.2"/>
+                  <path d="M5.5 10l2.5-2.5v2h4v1h-4v2l-2.5-2.5z" fill="#FFD100"/>
+                  <text x="18" y="14" font-family="'Montserrat', sans-serif" font-weight="900" font-size="10" fill="#FFD100" letter-spacing="0.4">PSE</text>
+                </svg>
+              </div>
+
+              <div class="pay-logo-badge" title="Wompi Bancolombia">
+                <svg viewBox="0 0 64 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="64" height="20" rx="3.5" fill="#002B49"/>
+                  <circle cx="8" cy="10" r="3.5" fill="#00C389"/>
+                  <text x="14" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9" fill="#FFFFFF" letter-spacing="-0.2">wompi</text>
+                  <circle cx="53" cy="10" r="2" fill="#FF4F40"/>
+                  <circle cx="58" cy="10" r="2" fill="#FFD100"/>
+                </svg>
+              </div>
+
+              <div class="pay-logo-badge" title="Tarjetas de Crédito y Débito Visa / Mastercard">
+                <svg viewBox="0 0 44 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="44" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                  <circle cx="15" cy="10" r="5" fill="#EB001B"/>
+                  <circle cx="21" cy="10" r="5" fill="#F79E1B" fill-opacity="0.88"/>
+                  <text x="28" y="13" font-family="'Montserrat', sans-serif" font-weight="900" font-size="7" fill="#1A1F71" font-style="italic">VISA</text>
+                </svg>
+              </div>
+
+            </div>
+
+          </form>
+        </div>
+
       </div>
 
       <!-- Bottom Bar Compacto -->
@@ -2864,10 +3269,71 @@
     }
 
     // ==========================================================================
-    // ZONA DE PAGOS ONLINE — WOMPI (BANCOLOMBIA)
+    // ZONA DE PAGOS ONLINE — WOMPI (BANCOLOMBIA) + FLUJO INTELIGENTE POR NIT
     // ==========================================================================
     // Llave pública de Wompi de comercio (reemplazable por tu pub_prod_... cuando esté activo en Wompi)
     const WOMPI_PUBLIC_KEY = 'pub_test_Q5yDA9xoKdePzhSGeVe9HAUr1jiioBSH';
+
+    // Base de datos de clientes registrados con tarifas pre-acordadas
+    const CLIENTES_REGISTRADOS = {
+      "901234567": {
+        nit: "901.234.567-1",
+        nombre: "Restaurante Siga La Granja",
+        plataforma: "DC RestoData",
+        tipo: "quincenal",
+        monto: 475000,
+        frecuencia: "Pago Quincenal Acordado",
+        concepto: "Servicio Integral BPO + Cloud (Auditoría & Costeo)",
+        email: "administracion@sigalagranja.com",
+        telefono: "3104567890"
+      },
+      "900987654": {
+        nit: "900.987.654-3",
+        nombre: "Piscícola San Jerónimo",
+        plataforma: "DC Piscícola",
+        tipo: "mensual",
+        monto: 150000,
+        frecuencia: "Pago Mensual Acordado",
+        concepto: "Licencia Cloud DC Piscícola (30 días)",
+        email: "gerencia@piscicolasanjeronimo.com",
+        telefono: "3156789012"
+      },
+      "901654321": {
+        nit: "901.654.321-8",
+        nombre: "Carnes & Procesos del Valle",
+        plataforma: "DC Procesos",
+        tipo: "quincenal",
+        monto: 500000,
+        frecuencia: "Pago Quincenal Acordado",
+        concepto: "Servicio Integral BPO + Cloud (Planta & Desposte)",
+        email: "contabilidad@carnesdelvalle.com",
+        telefono: "3189012345"
+      },
+      "900112233": {
+        nit: "900.112.233-4",
+        nombre: "Enrutador Express Logística",
+        plataforma: "DC Enrutador",
+        tipo: "mensual",
+        monto: 180000,
+        frecuencia: "Pago Mensual Acordado",
+        concepto: "Licencia Cloud DC Enrutador (Armado de Rutas)",
+        email: "operaciones@enrutadorexpress.com",
+        telefono: "3123456789"
+      },
+      "111222333": {
+        nit: "111.222.333",
+        nombre: "Servidor POS (DC Monitor)",
+        plataforma: "Servidor POS",
+        tipo: "mensual",
+        monto: 120000,
+        frecuencia: "Pago Mensual Acordado",
+        concepto: "Soporte y Conectividad en Tiempo Real",
+        email: "soporte@posmonitor.com",
+        telefono: "3165443285"
+      }
+    };
+
+    let clienteEncontradoActual = null;
 
     let pagoActual = {
       tipo: 'quincenal',
@@ -2877,8 +3343,7 @@
 
     function openPaymentModal() {
       document.getElementById('modalPagos').classList.add('active');
-      const modalBody = document.querySelector('.modal-payment-content .modal-body');
-      if (modalBody) modalBody.scrollTop = 0;
+      mostrarPasoPago('lookup');
     }
 
     function closePaymentModal() {
@@ -2891,6 +3356,149 @@
       }
     }
 
+    // Navegación entre vistas del modal de pago ('lookup', 'found', 'manual')
+    function mostrarPasoPago(paso) {
+      const stepLookup = document.getElementById('stepPagoLookup');
+      const stepFound = document.getElementById('stepPagoFound');
+      const stepManual = document.getElementById('stepPagoManual');
+      const feedback = document.getElementById('nitSearchFeedback');
+
+      if (stepLookup) stepLookup.style.display = 'none';
+      if (stepFound) stepFound.style.display = 'none';
+      if (stepManual) stepManual.style.display = 'none';
+
+      if (paso === 'lookup') {
+        if (stepLookup) stepLookup.style.display = 'block';
+        if (feedback) feedback.classList.remove('active');
+        const inputNit = document.getElementById('inputNitLookup');
+        if (inputNit) {
+          setTimeout(() => inputNit.focus(), 120);
+        }
+      } else if (paso === 'found') {
+        if (stepFound) stepFound.style.display = 'block';
+      } else if (paso === 'manual') {
+        if (stepManual) stepManual.style.display = 'block';
+      }
+
+      const modalBody = document.querySelector('.modal-payment-content .modal-body');
+      if (modalBody) modalBody.scrollTop = 0;
+    }
+
+    // Consulta de NIT ingresado por el cliente
+    function handleConsultarNit(e) {
+      e.preventDefault();
+      const inputNit = document.getElementById('inputNitLookup');
+      const rawVal = inputNit ? inputNit.value.trim() : '';
+      const feedback = document.getElementById('nitSearchFeedback');
+
+      // Limpiar caracteres especiales dejando solo números
+      const nitLimpio = rawVal.replace(/[^0-9]/g, '');
+
+      if (!nitLimpio) {
+        if (feedback) {
+          feedback.classList.add('active');
+          feedback.innerHTML = '<div style="font-weight:800; margin-bottom:2px;"><i class="fa-solid fa-circle-exclamation"></i> Por favor ingresa un NIT válido</div><span>Digita los números del NIT o cédula de tu empresa.</span>';
+        }
+        return;
+      }
+
+      // Buscar coincidencia exacta o por prefijo (por si omitieron o agregaron el dígito de verificación)
+      let cliente = CLIENTES_REGISTRADOS[nitLimpio];
+      if (!cliente) {
+        const keys = Object.keys(CLIENTES_REGISTRADOS);
+        const matchKey = keys.find(k => nitLimpio.startsWith(k) || k.startsWith(nitLimpio));
+        if (matchKey) {
+          cliente = CLIENTES_REGISTRADOS[matchKey];
+        }
+      }
+
+      if (cliente) {
+        clienteEncontradoActual = cliente;
+        if (feedback) feedback.classList.remove('active');
+
+        // Poblar datos en la tarjeta del paso 2
+        document.getElementById('foundClientName').textContent = cliente.nombre;
+        document.getElementById('foundClientNit').textContent = 'NIT: ' + cliente.nit;
+        document.getElementById('foundClientPlatform').textContent = cliente.plataforma;
+        document.getElementById('foundClientFrecuencia').textContent = cliente.frecuencia;
+        document.getElementById('foundClientConcepto').textContent = cliente.concepto;
+        
+        const valorFormateado = '$ ' + cliente.monto.toLocaleString('es-CO');
+        document.getElementById('foundClientMonto').textContent = valorFormateado + ' COP';
+        document.getElementById('foundClientEmail').value = cliente.email || '';
+        document.getElementById('foundClientTel').value = cliente.telefono || '';
+        document.getElementById('btnTextFoundPay').textContent = 'Pagar ' + valorFormateado + ' con Wompi';
+
+        mostrarPasoPago('found');
+      } else {
+        if (feedback) {
+          feedback.classList.add('active');
+          feedback.innerHTML = `
+            <div style="font-weight:800; margin-bottom:2px;"><i class="fa-solid fa-circle-exclamation"></i> NIT ${rawVal} no registrado automáticamente</div>
+            <span>No encontramos una tarifa pre-liquidada asignada a este número. Puedes verificar los dígitos o continuar mediante el formulario libre.</span>
+            <div style="margin-top:6px;">
+              <button type="button" class="btn-form-manual-sm" onclick="mostrarPasoPago('manual')">
+                <i class="fa-solid fa-pen-to-square"></i> Continuar con formulario libre →
+              </button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Ejecución de Pago para Empresa Pre-Registrada
+    function ejecutarPagoClienteEncontrado(e) {
+      e.preventDefault();
+      if (!clienteEncontradoActual) return;
+
+      const email = document.getElementById('foundClientEmail').value.trim();
+      const tel = document.getElementById('foundClientTel').value.trim();
+      const cliente = clienteEncontradoActual;
+
+      const fecha = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const cleanDoc = cliente.nit.replace(/[^0-9]/g, '');
+      const referencia = `DC-${cliente.tipo.toUpperCase()}-${cleanDoc}-${fecha}-${rand}`;
+      const montoEnCentavos = Math.round(cliente.monto * 100);
+
+      if (typeof WidgetCheckout !== 'undefined') {
+        try {
+          const checkout = new WidgetCheckout({
+            currency: 'COP',
+            amountInCents: montoEnCentavos,
+            reference: referencia,
+            publicKey: WOMPI_PUBLIC_KEY,
+            customerData: {
+              email: email,
+              fullName: cliente.nombre,
+              phoneNumber: tel,
+              legalId: cleanDoc,
+              legalIdType: 'NIT'
+            }
+          });
+
+          checkout.open(function (result) {
+            const transaction = result.transaction;
+            if (transaction && transaction.status === 'APPROVED') {
+              alert(`¡Pago Aprobado con Éxito!\nEmpresa: ${cliente.nombre}\nReferencia Wompi: ${transaction.id}\nTu servicio ha sido renovado.`);
+              closePaymentModal();
+            }
+          });
+        } catch (err) {
+          console.error('Error al inicializar Wompi:', err);
+          abrirFallbackWhatsAppCliente(cliente, email, tel);
+        }
+      } else {
+        abrirFallbackWhatsAppCliente(cliente, email, tel);
+      }
+    }
+
+    function abrirFallbackWhatsAppCliente(cliente, email, tel) {
+      const msg = `Hola DC Asesorías, acabo de gestionar mi pago de *${cliente.frecuencia}* (*${cliente.concepto}*) para la plataforma *${cliente.plataforma}* por valor de *$${cliente.monto.toLocaleString('es-CO')} COP*.\nEmpresa: *${cliente.nombre}* (NIT: ${cliente.nit}).\nCorreo: ${email} | WhatsApp: ${tel}.`;
+      window.open(`https://wa.me/573165443285?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Funciones del Formulario Libre / Manual
     function seleccionarPlanPago(tipo, monto, concepto) {
       pagoActual.tipo = tipo;
       pagoActual.concepto = concepto;
