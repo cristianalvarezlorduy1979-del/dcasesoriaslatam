@@ -78,6 +78,9 @@
   <!-- FontAwesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+  <!-- Pasarela Oficial de Pagos Wompi (Bancolombia) -->
+  <script type="text/javascript" src="https://checkout.wompi.co/widget.js"></script>
+
   <style>
     :root {
       --bg-body: #f8fafc;
@@ -1266,6 +1269,201 @@
       gap: 5px;
     }
 
+    /* ==========================================================================
+       MODAL ZONA DE PAGOS ONLINE (WOMPI BANCOLOMBIA)
+       ========================================================================== */
+    .btn-payment {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f1f5f9;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-payment:hover {
+      background: rgba(37, 99, 235, 0.18);
+      border-color: #3b82f6;
+      color: #60a5fa;
+      transform: translateY(-2px);
+    }
+    .modal-payment-content {
+      max-width: 520px;
+    }
+    .payment-badge-wompi {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .plan-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .plan-option-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: left;
+    }
+    .plan-option-card:hover {
+      border-color: #3b82f6;
+      background: #f8fafc;
+    }
+    .plan-option-card.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .plan-card-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+    .tag-quincenal { color: #d97706; }
+    .tag-mensual { color: #0284c7; }
+    .tag-custom { color: #7c3aed; }
+    .plan-card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      font-family: var(--font-heading);
+    }
+    .plan-card-price {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #1e293b;
+      font-family: var(--font-heading);
+    }
+    .plan-card-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+    .payment-full-span {
+      grid-column: 1 / -1;
+    }
+    .payment-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .payment-input-group {
+      margin-bottom: 11px;
+      text-align: left;
+    }
+    .payment-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+      font-family: var(--font-body);
+    }
+    .payment-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #0f172a;
+      outline: none;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+      background: #ffffff;
+    }
+    .payment-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .payment-summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .summary-row.total-pay {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      margin-top: 6px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .summary-row.total-pay span:last-child {
+      color: #1d4ed8;
+      font-size: 1.18rem;
+    }
+    .wompi-submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s ease;
+      font-family: var(--font-heading);
+    }
+    .wompi-submit-btn:hover {
+      background: linear-gradient(135deg, #1e40af, #1d4ed8);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+    }
+    .accepted-methods-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: #64748b;
+      font-size: 0.74rem;
+      flex-wrap: wrap;
+    }
+    .method-pill {
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
     @media (max-width: 680px) {
       .modal-content {
         max-width: 95%;
@@ -1584,9 +1782,15 @@
         <li><a href="#plataformas">Plataformas</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#cotizador">Solicitar Asesoría</a></li>
+        <li><a href="javascript:void(0)" onclick="openPaymentModal()"><i class="fa-solid fa-credit-card" style="color:var(--accent-gold); margin-right:4px;"></i> Zona de Pagos</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button onclick="openPaymentModal()" class="btn btn-payment" title="Pagar mensualidad o quincena con Wompi">
+          <i class="fa-solid fa-credit-card"></i>
+          <span class="btn-label-desktop">Zona de Pagos</span>
+          <span class="btn-label-mobile">Pagos</span>
+        </button>
         <button onclick="openModal()" class="btn btn-gold" title="Abrir selector de plataformas">
           <i class="fa-solid fa-table-cells"></i>
           <span class="btn-label-desktop">Acceso Clientes</span>
@@ -2207,6 +2411,169 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL ZONA DE PAGOS ONLINE (WOMPI BANCOLOMBIA)
+       ====================================================================== -->
+  <div id="modalPagos" class="modal-overlay" onclick="cerrarModalPagosFondo(event)">
+    <div class="modal-content modal-payment-content" onclick="event.stopPropagation()">
+      
+      <!-- Top Bar -->
+      <div class="modal-top-bar">
+        <div class="modal-brand">
+          <div class="modal-shield-icon">
+            <svg viewBox="0 0 120 120" width="100%" height="100%">
+              <defs>
+                <linearGradient id="payShieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="35%" stop-color="#fbbf24" />
+                  <stop offset="70%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+                <linearGradient id="payShieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#111d33" />
+                  <stop offset="100%" stop-color="#070d18" />
+                </linearGradient>
+              </defs>
+              <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" fill="url(#payShieldBg)" stroke="url(#payShieldGold)" stroke-width="3" stroke-linejoin="round"/>
+              <text x="60" y="74" font-family="'Montserrat', sans-serif" font-weight="900" font-size="45" letter-spacing="2" fill="url(#payShieldGold)" text-anchor="middle">DC</text>
+            </svg>
+          </div>
+          <div class="modal-brand-titles">
+            <h3>DC ASESORÍAS</h3>
+            <p>ZONA DE PAGOS SEGUROS</p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="payment-badge-wompi"><i class="fa-solid fa-shield-halved"></i> Wompi</span>
+          <button class="modal-close-btn" onclick="closePaymentModal()" title="Cerrar ventana">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body" style="padding: 18px 22px;">
+        <form id="formPagoWompi" onsubmit="ejecutarPagoWompi(event)">
+          
+          <div style="margin-bottom: 12px;">
+            <label class="payment-label">Selecciona el concepto de pago:</label>
+            <div class="plan-selector-grid">
+              
+              <!-- Plan 1: Quincenal BPO -->
+              <div class="plan-option-card selected" id="cardPlanQuincenal" onclick="seleccionarPlanPago('quincenal', 475000, 'Cuota Quincenal de Servicio Integral BPO + Cloud')">
+                <span class="plan-card-tag tag-quincenal">Pago Quincenal</span>
+                <div class="plan-card-title">Gestión + Cloud</div>
+                <div class="plan-card-price">$ 475.000</div>
+                <div class="plan-card-sub">Honorarios + Software</div>
+              </div>
+
+              <!-- Plan 2: Mensual Cloud -->
+              <div class="plan-option-card" id="cardPlanMensual" onclick="seleccionarPlanPago('mensual', 150000, 'Licencia Mensual Plataforma Cloud (Autoservicio)')">
+                <span class="plan-card-tag tag-mensual">Pago Mensual</span>
+                <div class="plan-card-title">Solo Plataforma</div>
+                <div class="plan-card-price">$ 150.000</div>
+                <div class="plan-card-sub">Licencia Cloud 30 días</div>
+              </div>
+
+              <!-- Plan 3: Personalizado / Cuenta de Cobro -->
+              <div class="plan-option-card payment-full-span" id="cardPlanCustom" onclick="seleccionarPlanPago('custom', 0, 'Pago de Cuenta de Cobro / Valor Personalizado')">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <span class="plan-card-tag tag-custom">Valor Acordado</span>
+                    <div class="plan-card-title" style="margin:0;">Cuenta de Cobro / Valor Específico</div>
+                  </div>
+                  <span style="font-size:0.75rem; color:#64748b;">Digitar monto <i class="fa-solid fa-pen-to-square"></i></span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Campo de valor personalizado (solo si elige custom) -->
+          <div class="payment-input-group" id="grupoValorCustom" style="display: none;">
+            <label class="payment-label">Valor exacto a pagar (COP):</label>
+            <input type="number" id="inputValorCustom" class="payment-input" placeholder="Ej: 350000" min="10000" step="1000" oninput="actualizarTotalCustom()">
+          </div>
+
+          <!-- Plataforma asociada -->
+          <div class="payment-input-group" id="grupoPlataformaSelect">
+            <label class="payment-label">Plataforma o Servicio asociado:</label>
+            <select id="selectPlataformaPago" class="payment-input">
+              <option value="DC RestoData">DC RestoData (Restaurantes & Bares)</option>
+              <option value="DC Piscícola">DC Piscícola (Acuicultura)</option>
+              <option value="DC Procesos">DC Procesos (Planta & Desposte)</option>
+              <option value="DC Enrutador">DC Enrutador (Rutas & Logística)</option>
+              <option value="Servidor POS">Servidor POS (DC Monitor)</option>
+              <option value="Servicio BPO General">Asesoría / Consultoría Integral</option>
+            </select>
+          </div>
+
+          <!-- Datos del Pagador -->
+          <div class="payment-form-row">
+            <div>
+              <label class="payment-label">Empresa / Razón Social:</label>
+              <input type="text" id="pagoNombre" class="payment-input" placeholder="Nombre de tu negocio" required>
+            </div>
+            <div>
+              <label class="payment-label">NIT o Cédula:</label>
+              <input type="text" id="pagoDoc" class="payment-input" placeholder="Ej: 900123456-7" required>
+            </div>
+          </div>
+
+          <div class="payment-form-row">
+            <div>
+              <label class="payment-label">Correo para Comprobante:</label>
+              <input type="email" id="pagoEmail" class="payment-input" placeholder="correo@empresa.com" required>
+            </div>
+            <div>
+              <label class="payment-label">Celular / WhatsApp:</label>
+              <input type="tel" id="pagoTel" class="payment-input" placeholder="300 123 4567" required>
+            </div>
+          </div>
+
+          <!-- Resumen de liquidación -->
+          <div class="payment-summary-box">
+            <div class="summary-row">
+              <span>Concepto:</span>
+              <strong id="summaryConceptoText">Cuota Quincenal de Servicio Integral BPO + Cloud</strong>
+            </div>
+            <div class="summary-row">
+              <span>Pasarela de pago:</span>
+              <span><i class="fa-solid fa-lock" style="color:#059669;"></i> Wompi (Bancolombia)</span>
+            </div>
+            <div class="summary-row total-pay">
+              <span>Total a Pagar:</span>
+              <span id="summaryTotalText">$ 475.000 COP</span>
+            </div>
+          </div>
+
+          <button type="submit" class="wompi-submit-btn" id="btnPagarWompi">
+            <i class="fa-solid fa-lock"></i>
+            <span>Pagar con Wompi (Nequi / PSE / Tarjeta)</span>
+          </button>
+
+          <div class="accepted-methods-bar">
+            <span>Medios aceptados:</span>
+            <span class="method-pill"><i class="fa-solid fa-bolt" style="color:#e11d48;"></i> Nequi</span>
+            <span class="method-pill"><i class="fa-solid fa-building-columns" style="color:#0284c7;"></i> Bancolombia</span>
+            <span class="method-pill">PSE</span>
+            <span class="method-pill"><i class="fa-solid fa-credit-card"></i> Tarjetas</span>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="modal-bottom-info">
+        <span><i class="fa-solid fa-shield-halved" style="color:#059669;"></i> Transacción Segura SSL 256-bit</span>
+        <a href="https://wa.me/573165443285?text=Hola%20DC%20Asesor%C3%ADas,%20tengo%20una%20duda%20sobre%20mi%20pago%20en%20Wompi" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> Soporte de Pagos
+        </a>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Botón Flotante de WhatsApp -->
   <a href="https://wa.me/573165443285?text=Hola%20DC%20Asesor%C3%ADas,%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20plataformas" target="_blank" class="floating-whatsapp" title="Contactar a DC Asesorías por WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
@@ -2216,7 +2583,7 @@
   <footer>
     <div class="container">
       <p style="margin-bottom: 8px;"><strong>DC Asesorías Empresariales</strong> — Suite Tecnológica, Financiera y Operativa.</p>
-      <p>Canales oficiales: <a href="https://wa.me/573165443285" target="_blank">WhatsApp (+57 316 544 3285)</a> &bull; <a href="mailto:dcasesoriascol@gmail.com">dcasesoriascol@gmail.com</a> &bull; Todos los derechos reservados.</p>
+      <p>Canales oficiales: <a href="https://wa.me/573165443285" target="_blank">WhatsApp (+57 316 544 3285)</a> &bull; <a href="mailto:dcasesoriascol@gmail.com">dcasesoriascol@gmail.com</a> &bull; <a href="javascript:void(0)" onclick="openPaymentModal()" style="color:#38bdf8; font-weight:700;"><i class="fa-solid fa-credit-card"></i> Zona de Pagos Wompi</a> &bull; Todos los derechos reservados.</p>
     </div>
   </footer>
 
@@ -2414,9 +2781,142 @@
       window.open(url, '_blank');
     }
 
-    // Cerrar modal con tecla ESC
+    // ==========================================================================
+    // ZONA DE PAGOS ONLINE — WOMPI (BANCOLOMBIA)
+    // ==========================================================================
+    // Llave pública de Wompi de comercio (reemplazable por tu pub_prod_... cuando esté activo en Wompi)
+    const WOMPI_PUBLIC_KEY = 'pub_test_Q5yDA9xoKdePzhSGeVe9HAUr1jiioBSH';
+
+    let pagoActual = {
+      tipo: 'quincenal',
+      monto: 475000,
+      concepto: 'Cuota Quincenal de Servicio Integral BPO + Cloud'
+    };
+
+    function openPaymentModal() {
+      document.getElementById('modalPagos').classList.add('active');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('modalPagos').classList.remove('active');
+    }
+
+    function cerrarModalPagosFondo(event) {
+      if (event.target.id === 'modalPagos') {
+        closePaymentModal();
+      }
+    }
+
+    function seleccionarPlanPago(tipo, monto, concepto) {
+      pagoActual.tipo = tipo;
+      pagoActual.concepto = concepto;
+
+      const cardQ = document.getElementById('cardPlanQuincenal');
+      const cardM = document.getElementById('cardPlanMensual');
+      const cardC = document.getElementById('cardPlanCustom');
+      if (cardQ) cardQ.classList.remove('selected');
+      if (cardM) cardM.classList.remove('selected');
+      if (cardC) cardC.classList.remove('selected');
+
+      const grupoCustom = document.getElementById('grupoValorCustom');
+
+      if (tipo === 'quincenal') {
+        if (cardQ) cardQ.classList.add('selected');
+        if (grupoCustom) grupoCustom.style.display = 'none';
+        pagoActual.monto = 475000;
+      } else if (tipo === 'mensual') {
+        if (cardM) cardM.classList.add('selected');
+        if (grupoCustom) grupoCustom.style.display = 'none';
+        pagoActual.monto = 150000;
+      } else if (tipo === 'custom') {
+        if (cardC) cardC.classList.add('selected');
+        if (grupoCustom) grupoCustom.style.display = 'block';
+        const valInput = document.getElementById('inputValorCustom');
+        pagoActual.monto = Number(valInput.value) || 0;
+      }
+
+      actualizarVistaResumen();
+    }
+
+    function actualizarTotalCustom() {
+      const val = Number(document.getElementById('inputValorCustom').value) || 0;
+      pagoActual.monto = val;
+      actualizarVistaResumen();
+    }
+
+    function actualizarVistaResumen() {
+      const txtConcepto = document.getElementById('summaryConceptoText');
+      const txtTotal = document.getElementById('summaryTotalText');
+      if (txtConcepto) txtConcepto.textContent = pagoActual.concepto;
+      const formato = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(pagoActual.monto);
+      if (txtTotal) txtTotal.textContent = formato + ' COP';
+    }
+
+    function ejecutarPagoWompi(e) {
+      e.preventDefault();
+
+      if (!pagoActual.monto || pagoActual.monto < 10000) {
+        alert('Por favor ingresa un monto válido mayor o igual a $10.000 COP.');
+        return;
+      }
+
+      const nombre = document.getElementById('pagoNombre').value.trim();
+      const doc = document.getElementById('pagoDoc').value.trim().replace(/[^0-9kK]/g, '');
+      const email = document.getElementById('pagoEmail').value.trim();
+      const tel = document.getElementById('pagoTel').value.trim();
+      const plat = document.getElementById('selectPlataformaPago').value;
+
+      // Generar referencia única de transacción
+      const fecha = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const referencia = `DC-${pagoActual.tipo.toUpperCase()}-${doc || 'CLI'}-${fecha}-${rand}`;
+
+      // Monto en centavos requerido por Wompi
+      const montoEnCentavos = Math.round(pagoActual.monto * 100);
+
+      if (typeof WidgetCheckout !== 'undefined') {
+        try {
+          const checkout = new WidgetCheckout({
+            currency: 'COP',
+            amountInCents: montoEnCentavos,
+            reference: referencia,
+            publicKey: WOMPI_PUBLIC_KEY,
+            customerData: {
+              email: email,
+              fullName: nombre,
+              phoneNumber: tel,
+              legalId: doc,
+              legalIdType: 'NIT'
+            }
+          });
+
+          checkout.open(function (result) {
+            const transaction = result.transaction;
+            if (transaction && transaction.status === 'APPROVED') {
+              alert('¡Pago Aprobado con Éxito! Referencia Wompi: ' + transaction.id + '. Tu servicio ha sido renovado.');
+              closePaymentModal();
+            }
+          });
+        } catch (err) {
+          console.error('Error al inicializar Wompi:', err);
+          abrirFallbackWhatsApp(nombre, doc, plat);
+        }
+      } else {
+        abrirFallbackWhatsApp(nombre, doc, plat);
+      }
+    }
+
+    function abrirFallbackWhatsApp(nombre, doc, plat) {
+      const msg = `Hola DC Asesorías, acabo de gestionar mi pago de *${pagoActual.concepto}* para la plataforma *${plat}* por valor de *$${pagoActual.monto.toLocaleString('es-CO')} COP*. Cliente: *${nombre}* (NIT: ${doc}).`;
+      window.open(`https://wa.me/573165443285?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Cerrar modales con tecla ESC
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        closeModal();
+        closePaymentModal();
+      }
     });
   </script>
 
