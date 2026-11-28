@@ -1456,26 +1456,39 @@
       transform: translateY(-1px);
       box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
     }
-    .accepted-methods-bar {
+    .wompi-top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .payment-logos-strip {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       margin-top: 8px;
-      color: #64748b;
-      font-size: 0.70rem;
       flex-wrap: wrap;
     }
-    .method-pill {
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-      color: #334155;
-      font-size: 0.68rem;
+    .pay-logo-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      height: 19px;
+      padding: 1px 4px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      cursor: default;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .pay-logo-badge:hover {
+      transform: translateY(-1px);
+      border-color: #94a3b8;
     }
 
     @media (max-width: 680px) {
@@ -2458,7 +2471,17 @@
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <span class="payment-badge-wompi"><i class="fa-solid fa-shield-halved"></i> Wompi</span>
+          <!-- Badge Oficial Wompi Bancolombia -->
+          <div class="wompi-top-badge" title="Pasarela Oficial Wompi - Bancolombia">
+            <svg viewBox="0 0 68 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="68" height="20" rx="4" fill="#002B49"/>
+              <circle cx="8" cy="10" r="4" fill="#00C389"/>
+              <path d="M8 8v4M6 10h4" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+              <text x="16" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9.5" fill="#FFFFFF" letter-spacing="-0.3">wompi</text>
+              <circle cx="56" cy="10" r="2" fill="#FF4F40"/>
+              <circle cx="61" cy="10" r="2" fill="#FFD100"/>
+            </svg>
+          </div>
           <button class="modal-close-btn" style="width:30px; height:30px; font-size:0.85rem;" onclick="closePaymentModal()" title="Cerrar ventana">
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -2470,7 +2493,7 @@
         <form id="formPagoWompi" onsubmit="ejecutarPagoWompi(event)">
           
           <!-- Selector de 3 Opciones en 1 Sola Fila -->
-          <div style="margin-bottom: 9px;">
+          <div style="margin-bottom: 8px;">
             <label class="payment-label">Concepto a liquidar:</label>
             <div class="payment-plan-switcher">
               
@@ -2499,9 +2522,12 @@
           </div>
 
           <!-- Campo de valor personalizado (solo si elige custom) -->
-          <div class="payment-input-group" id="grupoValorCustom" style="display: none;">
-            <label class="payment-label">Digita el monto exacto a pagar (COP):</label>
-            <input type="number" id="inputValorCustom" class="payment-input" placeholder="Ej: 350000" min="10000" step="1000" oninput="actualizarTotalCustom()">
+          <div class="payment-input-group" id="grupoValorCustom" style="display: none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:5px 8px; margin-bottom:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <label class="payment-label" style="margin:0; font-size:0.70rem; color:#7c3aed;">Monto acordado a pagar (COP):</label>
+              <span style="font-size:0.65rem; color:#64748b;">Mínimo $10.000</span>
+            </div>
+            <input type="number" id="inputValorCustom" class="payment-input" style="height:28px; font-weight:700;" placeholder="Digita el valor en pesos (ej: 350000)" min="10000" step="1000" oninput="actualizarTotalCustom()">
           </div>
 
           <!-- Fila 1: Plataforma y Empresa -->
@@ -2536,7 +2562,7 @@
           </div>
 
           <!-- Fila 3: Correo (ancho completo) -->
-          <div class="payment-input-group">
+          <div class="payment-input-group" style="margin-bottom:7px;">
             <label class="payment-label">Correo electrónico (para comprobante oficial):</label>
             <input type="email" id="pagoEmail" class="payment-input" placeholder="administracion@empresa.com" required>
           </div>
@@ -2544,8 +2570,8 @@
           <!-- Resumen de liquidación compacto -->
           <div class="payment-summary-box">
             <div class="summary-row">
-              <span id="summaryConceptoText" style="font-weight:600; color:#334155; font-size:0.75rem;">Cuota Quincenal de Servicio Integral BPO + Cloud</span>
-              <span style="font-size:0.70rem; color:#1d4ed8; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Wompi Bancolombia</span>
+              <span id="summaryConceptoText" style="font-weight:600; color:#334155; font-size:0.73rem;">Cuota Quincenal de Servicio Integral BPO + Cloud</span>
+              <span style="font-size:0.68rem; color:#1d4ed8; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Wompi Bancolombia</span>
             </div>
             <div class="summary-row total-pay">
               <span>Total a Liquidar:</span>
@@ -2559,13 +2585,61 @@
             <span>Pagar con Wompi (Nequi / Bancolombia / PSE / Tarjeta)</span>
           </button>
 
-          <!-- Badges de medios aceptados -->
-          <div class="accepted-methods-bar">
-            <span>Aceptamos:</span>
-            <span class="method-pill"><i class="fa-solid fa-bolt" style="color:#e11d48;"></i> Nequi</span>
-            <span class="method-pill"><i class="fa-solid fa-building-columns" style="color:#0284c7;"></i> Bancolombia</span>
-            <span class="method-pill">PSE</span>
-            <span class="method-pill"><i class="fa-solid fa-credit-card"></i> Tarjetas</span>
+          <!-- Logos Oficiales de Medios Aceptados -->
+          <div class="payment-logos-strip">
+            <span style="font-size:0.66rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
+            
+            <!-- Logo Nequi -->
+            <div class="pay-logo-badge" title="Nequi (Disponible vía Wompi)">
+              <svg viewBox="0 0 62 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="62" height="20" rx="3.5" fill="#20002A"/>
+                <path d="M6 5.5h2.8l4.4 5.8V5.5h2.2v9h-2.8L8.2 8.7v5.8H6v-9z" fill="#FF007A"/>
+                <text x="18" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" letter-spacing="-0.2">nequi</text>
+              </svg>
+            </div>
+
+            <!-- Logo Bancolombia -->
+            <div class="pay-logo-badge" title="Botón y Transferencia Bancolombia">
+              <svg viewBox="0 0 88 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="88" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <path d="M4 14c2-3.8 5-6 8-6 2.2 0 4 1 5 2.6-1.6 1.4-3.6 2-5.8 2-2.7 0-5.2-.9-7.2-2.4z" fill="#FDDA24"/>
+                <path d="M7 6c2.2 0 4.2.7 6 2-1 1.6-2.6 2.6-4.6 2.6-2.2 0-4-.9-5.4-2.4C4.2 7 5.5 6 7 6z" fill="#004481"/>
+                <path d="M11 14.5c2.2 0 4-.7 5.4-2-.7 1.6-2.2 2.6-4 2.6-1.8 0-3.4-.7-4.5-1.8.7.7 2 1.2 3.1 1.2z" fill="#ED1C24"/>
+                <text x="21" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="9" fill="#002b49" letter-spacing="-0.2">Bancolombia</text>
+              </svg>
+            </div>
+
+            <!-- Logo PSE -->
+            <div class="pay-logo-badge" title="PSE - Débito desde cualquier banco de Colombia">
+              <svg viewBox="0 0 50 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="50" height="20" rx="3.5" fill="#002D72"/>
+                <circle cx="9" cy="10" r="6.5" fill="#0056B3" stroke="#FFD100" stroke-width="1.2"/>
+                <path d="M5.5 10l2.5-2.5v2h4v1h-4v2l-2.5-2.5z" fill="#FFD100"/>
+                <text x="18" y="14" font-family="'Montserrat', sans-serif" font-weight="900" font-size="10" fill="#FFD100" letter-spacing="0.4">PSE</text>
+              </svg>
+            </div>
+
+            <!-- Logo Wompi -->
+            <div class="pay-logo-badge" title="Wompi Bancolombia">
+              <svg viewBox="0 0 64 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="20" rx="3.5" fill="#002B49"/>
+                <circle cx="8" cy="10" r="3.5" fill="#00C389"/>
+                <text x="14" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9" fill="#FFFFFF" letter-spacing="-0.2">wompi</text>
+                <circle cx="53" cy="10" r="2" fill="#FF4F40"/>
+                <circle cx="58" cy="10" r="2" fill="#FFD100"/>
+              </svg>
+            </div>
+
+            <!-- Logo Tarjetas -->
+            <div class="pay-logo-badge" title="Tarjetas de Crédito y Débito Visa / Mastercard">
+              <svg viewBox="0 0 44 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="44" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <circle cx="15" cy="10" r="5" fill="#EB001B"/>
+                <circle cx="21" cy="10" r="5" fill="#F79E1B" fill-opacity="0.88"/>
+                <text x="28" y="13" font-family="'Montserrat', sans-serif" font-weight="900" font-size="7" fill="#1A1F71" font-style="italic">VISA</text>
+              </svg>
+            </div>
+
           </div>
 
         </form>
@@ -2803,6 +2877,8 @@
 
     function openPaymentModal() {
       document.getElementById('modalPagos').classList.add('active');
+      const modalBody = document.querySelector('.modal-payment-content .modal-body');
+      if (modalBody) modalBody.scrollTop = 0;
     }
 
     function closePaymentModal() {
@@ -2844,6 +2920,9 @@
       }
 
       actualizarVistaResumen();
+
+      const modalBody = document.querySelector('.modal-payment-content .modal-body');
+      if (modalBody) modalBody.scrollTop = 0;
     }
 
     function actualizarTotalCustom() {
