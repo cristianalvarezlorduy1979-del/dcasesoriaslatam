@@ -3446,6 +3446,71 @@
       }
     }
 
+    // ==========================================================================
+    // EJECUTOR OFICIAL WOMPI CON REINTENTO AUTOMÁTICO DEFENSIVO
+    // ==========================================================================
+    function abrirPasarelaWompi(configBase, customerInfo, onFallbackWhatsApp) {
+      if (typeof WidgetCheckout === 'undefined') {
+        alert('Cargando la pasarela de pagos Wompi... Si tienes un bloqueador de anuncios (AdBlock), por favor desactívalo un momento para abrir el formulario oficial de pago.');
+        if (onFallbackWhatsApp) onFallbackWhatsApp();
+        return;
+      }
+
+      let checkout = null;
+
+      // 1. Primer intento: Con customerData completo (incluyendo el prefijo obligatorio +57)
+      try {
+        const cleanPhone = (customerInfo.telefono || '').replace(/[^0-9]/g, '').slice(-10);
+        const cleanDoc = (customerInfo.doc || '').replace(/[^0-9]/g, '');
+
+        const payloadConDatos = {
+          currency: 'COP',
+          amountInCents: configBase.amountInCents,
+          reference: configBase.reference,
+          publicKey: WOMPI_PUBLIC_KEY
+        };
+
+        if (customerInfo.email && cleanPhone && cleanDoc) {
+          payloadConDatos.customerData = {
+            email: customerInfo.email,
+            fullName: customerInfo.nombre || 'Cliente DC Asesorías',
+            phoneNumber: cleanPhone,
+            phoneNumberPrefix: '+57',
+            legalId: cleanDoc,
+            legalIdType: 'NIT'
+          };
+        }
+
+        checkout = new WidgetCheckout(payloadConDatos);
+      } catch (errConDatos) {
+        console.warn('Wompi con customerData reportó error de validación, reintentando con configuración directa:', errConDatos);
+        try {
+          // 2. Segundo intento infalible: Configuración base sin customerData (Wompi solicita los datos en su ventana)
+          checkout = new WidgetCheckout({
+            currency: 'COP',
+            amountInCents: configBase.amountInCents,
+            reference: configBase.reference,
+            publicKey: WOMPI_PUBLIC_KEY
+          });
+        } catch (errBase) {
+          console.error('Error crítico al instanciar Wompi:', errBase);
+          alert('Hubo un inconveniente al conectar con la pasarela de Wompi. Te transferiremos con nuestro canal de pagos en WhatsApp para atenderte de inmediato.');
+          if (onFallbackWhatsApp) onFallbackWhatsApp();
+          return;
+        }
+      }
+
+      if (checkout) {
+        checkout.open(function (result) {
+          const transaction = result.transaction;
+          if (transaction && transaction.status === 'APPROVED') {
+            alert(`¡Pago Aprobado con Éxito!\nEmpresa: ${customerInfo.nombre || 'Cliente'}\nReferencia Wompi: ${transaction.id}\nTu servicio ha sido renovado.`);
+            closePaymentModal();
+          }
+        });
+      }
+    }
+
     // Ejecución de Pago para Empresa Pre-Registrada
     function ejecutarPagoClienteEncontrado(e) {
       e.preventDefault();
@@ -3461,36 +3526,21 @@
       const referencia = `DC-${cliente.tipo.toUpperCase()}-${cleanDoc}-${fecha}-${rand}`;
       const montoEnCentavos = Math.round(cliente.monto * 100);
 
-      if (typeof WidgetCheckout !== 'undefined') {
-        try {
-          const checkout = new WidgetCheckout({
-            currency: 'COP',
-            amountInCents: montoEnCentavos,
-            reference: referencia,
-            publicKey: WOMPI_PUBLIC_KEY,
-            customerData: {
-              email: email,
-              fullName: cliente.nombre,
-              phoneNumber: tel,
-              legalId: cleanDoc,
-              legalIdType: 'NIT'
-            }
-          });
+      const configBase = {
+        amountInCents: montoEnCentavos,
+        reference: referencia
+      };
 
-          checkout.open(function (result) {
-            const transaction = result.transaction;
-            if (transaction && transaction.status === 'APPROVED') {
-              alert(`¡Pago Aprobado con Éxito!\nEmpresa: ${cliente.nombre}\nReferencia Wompi: ${transaction.id}\nTu servicio ha sido renovado.`);
-              closePaymentModal();
-            }
-          });
-        } catch (err) {
-          console.error('Error al inicializar Wompi:', err);
-          abrirFallbackWhatsAppCliente(cliente, email, tel);
-        }
-      } else {
+      const customerInfo = {
+        email: email,
+        nombre: cliente.nombre,
+        telefono: tel,
+        doc: cleanDoc
+      };
+
+      abrirPasarelaWompi(configBase, customerInfo, function () {
         abrirFallbackWhatsAppCliente(cliente, email, tel);
-      }
+      });
     }
 
     function abrirFallbackWhatsAppCliente(cliente, email, tel) {
@@ -3565,40 +3615,23 @@
       const fecha = new Date().toISOString().slice(0, 10).replace(/-/g, '');
       const rand = Math.floor(1000 + Math.random() * 9000);
       const referencia = `DC-${pagoActual.tipo.toUpperCase()}-${doc || 'CLI'}-${fecha}-${rand}`;
-
-      // Monto en centavos requerido por Wompi
       const montoEnCentavos = Math.round(pagoActual.monto * 100);
 
-      if (typeof WidgetCheckout !== 'undefined') {
-        try {
-          const checkout = new WidgetCheckout({
-            currency: 'COP',
-            amountInCents: montoEnCentavos,
-            reference: referencia,
-            publicKey: WOMPI_PUBLIC_KEY,
-            customerData: {
-              email: email,
-              fullName: nombre,
-              phoneNumber: tel,
-              legalId: doc,
-              legalIdType: 'NIT'
-            }
-          });
+      const configBase = {
+        amountInCents: montoEnCentavos,
+        reference: referencia
+      };
 
-          checkout.open(function (result) {
-            const transaction = result.transaction;
-            if (transaction && transaction.status === 'APPROVED') {
-              alert('¡Pago Aprobado con Éxito! Referencia Wompi: ' + transaction.id + '. Tu servicio ha sido renovado.');
-              closePaymentModal();
-            }
-          });
-        } catch (err) {
-          console.error('Error al inicializar Wompi:', err);
-          abrirFallbackWhatsApp(nombre, doc, plat);
-        }
-      } else {
+      const customerInfo = {
+        email: email,
+        nombre: nombre,
+        telefono: tel,
+        doc: doc
+      };
+
+      abrirPasarelaWompi(configBase, customerInfo, function () {
         abrirFallbackWhatsApp(nombre, doc, plat);
-      }
+      });
     }
 
     function abrirFallbackWhatsApp(nombre, doc, plat) {
