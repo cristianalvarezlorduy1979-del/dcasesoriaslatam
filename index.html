@@ -1460,36 +1460,41 @@
     .wompi-top-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      padding: 2px 6px;
-      border-radius: 6px;
+      background: #002B49;
+      border: 1px solid rgba(0, 43, 73, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 7px rgba(0, 43, 73, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wompi-top-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 43, 73, 0.28);
     }
     .payment-logos-strip {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      margin-top: 8px;
+      gap: 6px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
     .pay-logo-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 19px;
-      padding: 1px 4px;
+      height: 24px;
+      padding: 2px 6px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 5px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       cursor: default;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .pay-logo-badge:hover {
       transform: translateY(-1px);
-      border-color: #94a3b8;
+      border-color: #64748b;
     }
 
     /* ======================================================================
@@ -2676,13 +2681,12 @@
         <div style="display:flex; align-items:center; gap:8px;">
           <!-- Badge Oficial Wompi Bancolombia -->
           <div class="wompi-top-badge" title="Pasarela Oficial Wompi - Bancolombia">
-            <svg viewBox="0 0 68 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="68" height="20" rx="4" fill="#002B49"/>
-              <circle cx="8" cy="10" r="4" fill="#00C389"/>
-              <path d="M8 8v4M6 10h4" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
-              <text x="16" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9.5" fill="#FFFFFF" letter-spacing="-0.3">wompi</text>
-              <circle cx="56" cy="10" r="2" fill="#FF4F40"/>
-              <circle cx="61" cy="10" r="2" fill="#FFD100"/>
+            <svg viewBox="0 0 102 28" height="26" width="94" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="13" cy="14" r="7.5" fill="#00C389"/>
+              <path d="M13 10v8M9 14h8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="25" y="19.5" font-family="'Inter', sans-serif" font-weight="900" font-size="15.5" fill="#FFFFFF" letter-spacing="-0.4">wompi</text>
+              <circle cx="86" cy="14" r="3.2" fill="#FF4F40"/>
+              <circle cx="94" cy="14" r="3.2" fill="#FFD100"/>
             </svg>
           </div>
           <button class="modal-close-btn" style="width:30px; height:30px; font-size:0.85rem;" onclick="closePaymentModal()" title="Cerrar ventana">
@@ -2732,11 +2736,11 @@
 
             <!-- Logos Oficiales de Medios Aceptados -->
             <div class="payment-logos-strip" style="margin-top: 14px;">
-              <span style="font-size:0.66rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
+              <span style="font-size:0.68rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
               
               <!-- Nequi -->
               <div class="pay-logo-badge" title="Nequi (Disponible vía Wompi)">
-                <svg viewBox="0 0 62 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 62 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="62" height="20" rx="3.5" fill="#20002A"/>
                   <path d="M6 5.5h2.8l4.4 5.8V5.5h2.2v9h-2.8L8.2 8.7v5.8H6v-9z" fill="#FF007A"/>
                   <text x="18" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" letter-spacing="-0.2">nequi</text>
@@ -2745,7 +2749,7 @@
 
               <!-- Bancolombia -->
               <div class="pay-logo-badge" title="Botón y Transferencia Bancolombia">
-                <svg viewBox="0 0 88 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 88 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="88" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
                   <path d="M4 14c2-3.8 5-6 8-6 2.2 0 4 1 5 2.6-1.6 1.4-3.6 2-5.8 2-2.7 0-5.2-.9-7.2-2.4z" fill="#FDDA24"/>
                   <path d="M7 6c2.2 0 4.2.7 6 2-1 1.6-2.6 2.6-4.6 2.6-2.2 0-4-.9-5.4-2.4C4.2 7 5.5 6 7 6z" fill="#004481"/>
@@ -2756,7 +2760,7 @@
 
               <!-- PSE -->
               <div class="pay-logo-badge" title="PSE - Débito desde cualquier banco de Colombia">
-                <svg viewBox="0 0 50 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 50 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="50" height="20" rx="3.5" fill="#002D72"/>
                   <circle cx="9" cy="10" r="6.5" fill="#0056B3" stroke="#FFD100" stroke-width="1.2"/>
                   <path d="M5.5 10l2.5-2.5v2h4v1h-4v2l-2.5-2.5z" fill="#FFD100"/>
@@ -2766,18 +2770,19 @@
 
               <!-- Wompi -->
               <div class="pay-logo-badge" title="Wompi Bancolombia">
-                <svg viewBox="0 0 64 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="64" height="20" rx="3.5" fill="#002B49"/>
-                  <circle cx="8" cy="10" r="3.5" fill="#00C389"/>
-                  <text x="14" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9" fill="#FFFFFF" letter-spacing="-0.2">wompi</text>
-                  <circle cx="53" cy="10" r="2" fill="#FF4F40"/>
-                  <circle cx="58" cy="10" r="2" fill="#FFD100"/>
+                <svg viewBox="0 0 74 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="74" height="20" rx="3.5" fill="#002B49"/>
+                  <circle cx="9" cy="10" r="4.5" fill="#00C389"/>
+                  <path d="M9 7.5v5M6.5 10h5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+                  <text x="17" y="14" font-family="'Inter', sans-serif" font-weight="900" font-size="11" fill="#FFFFFF" letter-spacing="-0.3">wompi</text>
+                  <circle cx="61" cy="10" r="2.2" fill="#FF4F40"/>
+                  <circle cx="67" cy="10" r="2.2" fill="#FFD100"/>
                 </svg>
               </div>
 
               <!-- Tarjetas -->
               <div class="pay-logo-badge" title="Tarjetas de Crédito y Débito Visa / Mastercard">
-                <svg viewBox="0 0 44 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 44 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="44" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
                   <circle cx="15" cy="10" r="5" fill="#EB001B"/>
                   <circle cx="21" cy="10" r="5" fill="#F79E1B" fill-opacity="0.88"/>
@@ -2840,10 +2845,10 @@
 
           <!-- Logos Oficiales de Medios Aceptados -->
           <div class="payment-logos-strip">
-            <span style="font-size:0.66rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
+            <span style="font-size:0.68rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
             
             <div class="pay-logo-badge" title="Nequi (Disponible vía Wompi)">
-              <svg viewBox="0 0 62 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 62 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="62" height="20" rx="3.5" fill="#20002A"/>
                 <path d="M6 5.5h2.8l4.4 5.8V5.5h2.2v9h-2.8L8.2 8.7v5.8H6v-9z" fill="#FF007A"/>
                 <text x="18" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" letter-spacing="-0.2">nequi</text>
@@ -2851,7 +2856,7 @@
             </div>
 
             <div class="pay-logo-badge" title="Botón y Transferencia Bancolombia">
-              <svg viewBox="0 0 88 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 88 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="88" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
                 <path d="M4 14c2-3.8 5-6 8-6 2.2 0 4 1 5 2.6-1.6 1.4-3.6 2-5.8 2-2.7 0-5.2-.9-7.2-2.4z" fill="#FDDA24"/>
                 <path d="M7 6c2.2 0 4.2.7 6 2-1 1.6-2.6 2.6-4.6 2.6-2.2 0-4-.9-5.4-2.4C4.2 7 5.5 6 7 6z" fill="#004481"/>
@@ -2861,7 +2866,7 @@
             </div>
 
             <div class="pay-logo-badge" title="PSE - Débito desde cualquier banco de Colombia">
-              <svg viewBox="0 0 50 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 50 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="50" height="20" rx="3.5" fill="#002D72"/>
                 <circle cx="9" cy="10" r="6.5" fill="#0056B3" stroke="#FFD100" stroke-width="1.2"/>
                 <path d="M5.5 10l2.5-2.5v2h4v1h-4v2l-2.5-2.5z" fill="#FFD100"/>
@@ -2870,17 +2875,18 @@
             </div>
 
             <div class="pay-logo-badge" title="Wompi Bancolombia">
-              <svg viewBox="0 0 64 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="64" height="20" rx="3.5" fill="#002B49"/>
-                <circle cx="8" cy="10" r="3.5" fill="#00C389"/>
-                <text x="14" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9" fill="#FFFFFF" letter-spacing="-0.2">wompi</text>
-                <circle cx="53" cy="10" r="2" fill="#FF4F40"/>
-                <circle cx="58" cy="10" r="2" fill="#FFD100"/>
+              <svg viewBox="0 0 74 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="74" height="20" rx="3.5" fill="#002B49"/>
+                <circle cx="9" cy="10" r="4.5" fill="#00C389"/>
+                <path d="M9 7.5v5M6.5 10h5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+                <text x="17" y="14" font-family="'Inter', sans-serif" font-weight="900" font-size="11" fill="#FFFFFF" letter-spacing="-0.3">wompi</text>
+                <circle cx="61" cy="10" r="2.2" fill="#FF4F40"/>
+                <circle cx="67" cy="10" r="2.2" fill="#FFD100"/>
               </svg>
             </div>
 
             <div class="pay-logo-badge" title="Tarjetas de Crédito y Débito Visa / Mastercard">
-              <svg viewBox="0 0 44 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 44 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="44" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
                 <circle cx="15" cy="10" r="5" fill="#EB001B"/>
                 <circle cx="21" cy="10" r="5" fill="#F79E1B" fill-opacity="0.88"/>
@@ -2995,10 +3001,10 @@
 
             <!-- Logos Oficiales de Medios Aceptados -->
             <div class="payment-logos-strip">
-              <span style="font-size:0.66rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
+              <span style="font-size:0.68rem; color:#64748b; font-weight:700; margin-right:2px;">Aceptamos:</span>
               
               <div class="pay-logo-badge" title="Nequi (Disponible vía Wompi)">
-                <svg viewBox="0 0 62 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 62 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="62" height="20" rx="3.5" fill="#20002A"/>
                   <path d="M6 5.5h2.8l4.4 5.8V5.5h2.2v9h-2.8L8.2 8.7v5.8H6v-9z" fill="#FF007A"/>
                   <text x="18" y="13.5" font-family="'Inter', sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" letter-spacing="-0.2">nequi</text>
@@ -3006,7 +3012,7 @@
               </div>
 
               <div class="pay-logo-badge" title="Botón y Transferencia Bancolombia">
-                <svg viewBox="0 0 88 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 88 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="88" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
                   <path d="M4 14c2-3.8 5-6 8-6 2.2 0 4 1 5 2.6-1.6 1.4-3.6 2-5.8 2-2.7 0-5.2-.9-7.2-2.4z" fill="#FDDA24"/>
                   <path d="M7 6c2.2 0 4.2.7 6 2-1 1.6-2.6 2.6-4.6 2.6-2.2 0-4-.9-5.4-2.4C4.2 7 5.5 6 7 6z" fill="#004481"/>
@@ -3016,7 +3022,7 @@
               </div>
 
               <div class="pay-logo-badge" title="PSE - Débito desde cualquier banco de Colombia">
-                <svg viewBox="0 0 50 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 50 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="50" height="20" rx="3.5" fill="#002D72"/>
                   <circle cx="9" cy="10" r="6.5" fill="#0056B3" stroke="#FFD100" stroke-width="1.2"/>
                   <path d="M5.5 10l2.5-2.5v2h4v1h-4v2l-2.5-2.5z" fill="#FFD100"/>
@@ -3025,17 +3031,18 @@
               </div>
 
               <div class="pay-logo-badge" title="Wompi Bancolombia">
-                <svg viewBox="0 0 64 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="64" height="20" rx="3.5" fill="#002B49"/>
-                  <circle cx="8" cy="10" r="3.5" fill="#00C389"/>
-                  <text x="14" y="13.5" font-family="'Inter', sans-serif" font-weight="900" font-size="9" fill="#FFFFFF" letter-spacing="-0.2">wompi</text>
-                  <circle cx="53" cy="10" r="2" fill="#FF4F40"/>
-                  <circle cx="58" cy="10" r="2" fill="#FFD100"/>
+                <svg viewBox="0 0 74 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="74" height="20" rx="3.5" fill="#002B49"/>
+                  <circle cx="9" cy="10" r="4.5" fill="#00C389"/>
+                  <path d="M9 7.5v5M6.5 10h5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+                  <text x="17" y="14" font-family="'Inter', sans-serif" font-weight="900" font-size="11" fill="#FFFFFF" letter-spacing="-0.3">wompi</text>
+                  <circle cx="61" cy="10" r="2.2" fill="#FF4F40"/>
+                  <circle cx="67" cy="10" r="2.2" fill="#FFD100"/>
                 </svg>
               </div>
 
               <div class="pay-logo-badge" title="Tarjetas de Crédito y Débito Visa / Mastercard">
-                <svg viewBox="0 0 44 20" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 44 20" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="44" height="20" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0"/>
                   <circle cx="15" cy="10" r="5" fill="#EB001B"/>
                   <circle cx="21" cy="10" r="5" fill="#F79E1B" fill-opacity="0.88"/>
