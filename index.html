@@ -3271,10 +3271,10 @@
     // ==========================================================================
     // ZONA DE PAGOS ONLINE — WOMPI (BANCOLOMBIA) + FLUJO INTELIGENTE POR NIT
     // ==========================================================================
-    // Llave pública de Wompi de comercio (Modo Sandbox de Pruebas: DC Asesorías Latam)
-    const WOMPI_PUBLIC_KEY = 'pub_test_nUU9aSeCgivaoQrXCWss7LLMEkArjdyk';
-    // Secreto de Integridad oficial para firma SHA-256 (Modo Sandbox)
-    const WOMPI_INTEGRITY_SECRET = 'test_integrity_FR5y21a5CUlOrfLdChVpYrfg066gjBwf';
+    // Llave pública de Wompi de comercio (Modo Producción Oficial: DC Asesorías Latam)
+    const WOMPI_PUBLIC_KEY = 'pub_prod_dnrv8Q9IPm16SCUOok2LVZWdziYdBdB3';
+    // Secreto de Integridad oficial para firma SHA-256 (Modo Producción Oficial)
+    const WOMPI_INTEGRITY_SECRET = 'prod_integrity_ZEQ6LngBVqGOPKB6XiMHAuBL4yfVnXoZ';
 
     // Generador de Firma Criptográfica SHA-256 de Integridad (Exigido por Wompi Bancolombia)
     async function calcularFirmaIntegridadWompi(referencia, montoEnCentavos, moneda) {
