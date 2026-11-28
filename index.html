@@ -3273,6 +3273,22 @@
     // ==========================================================================
     // Llave pública de Wompi de comercio (Modo Sandbox de Pruebas: DC Asesorías Latam)
     const WOMPI_PUBLIC_KEY = 'pub_test_nUU9aSeCgivaoQrXCWss7LLMEkArjdyk';
+    // Secreto de Integridad oficial para firma SHA-256 (Modo Sandbox)
+    const WOMPI_INTEGRITY_SECRET = 'test_integrity_FR5y21a5CUlOrfLdChVpYrfg066gjBwf';
+
+    // Generador de Firma Criptográfica SHA-256 de Integridad (Exigido por Wompi Bancolombia)
+    async function calcularFirmaIntegridadWompi(referencia, montoEnCentavos, moneda) {
+      try {
+        const cadena = referencia + montoEnCentavos + moneda + WOMPI_INTEGRITY_SECRET;
+        const buffer = new TextEncoder().encode(cadena);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) {
+        console.error('Error calculando firma SHA-256:', e);
+        return null;
+      }
+    }
 
     // Base de datos de clientes registrados con tarifas pre-acordadas
     const CLIENTES_REGISTRADOS = {
@@ -3447,18 +3463,25 @@
     }
 
     // ==========================================================================
-    // EJECUTOR OFICIAL WOMPI CON REINTENTO AUTOMÁTICO DEFENSIVO
+    // EJECUTOR OFICIAL WOMPI CON FIRMA DE INTEGRIDAD SHA-256
     // ==========================================================================
-    function abrirPasarelaWompi(configBase, customerInfo, onFallbackWhatsApp) {
+    async function abrirPasarelaWompi(configBase, customerInfo, onFallbackWhatsApp) {
       if (typeof WidgetCheckout === 'undefined') {
         alert('Cargando la pasarela de pagos Wompi... Si tienes un bloqueador de anuncios (AdBlock), por favor desactívalo un momento para abrir el formulario oficial de pago.');
         if (onFallbackWhatsApp) onFallbackWhatsApp();
         return;
       }
 
+      // 1. Calcular firma criptográfica de integridad SHA-256 requerida por Wompi
+      const firmaIntegridad = await calcularFirmaIntegridadWompi(
+        configBase.reference,
+        configBase.amountInCents,
+        'COP'
+      );
+
       let checkout = null;
 
-      // 1. Primer intento: Con customerData completo (incluyendo el prefijo obligatorio +57)
+      // 2. Primer intento: Con firma y customerData completo
       try {
         const cleanPhone = (customerInfo.telefono || '').replace(/[^0-9]/g, '').slice(-10);
         const cleanDoc = (customerInfo.doc || '').replace(/[^0-9]/g, '');
@@ -3469,6 +3492,12 @@
           reference: configBase.reference,
           publicKey: WOMPI_PUBLIC_KEY
         };
+
+        if (firmaIntegridad) {
+          payloadConDatos.signature = {
+            integrity: firmaIntegridad
+          };
+        }
 
         if (customerInfo.email && cleanPhone && cleanDoc) {
           payloadConDatos.customerData = {
@@ -3483,15 +3512,23 @@
 
         checkout = new WidgetCheckout(payloadConDatos);
       } catch (errConDatos) {
-        console.warn('Wompi con customerData reportó error de validación, reintentando con configuración directa:', errConDatos);
+        console.warn('Wompi con customerData reportó error de validación, reintentando con configuración directa y firma:', errConDatos);
         try {
-          // 2. Segundo intento infalible: Configuración base sin customerData (Wompi solicita los datos en su ventana)
-          checkout = new WidgetCheckout({
+          // 3. Segundo intento: Configuración base con firma de integridad
+          const payloadBase = {
             currency: 'COP',
             amountInCents: configBase.amountInCents,
             reference: configBase.reference,
             publicKey: WOMPI_PUBLIC_KEY
-          });
+          };
+
+          if (firmaIntegridad) {
+            payloadBase.signature = {
+              integrity: firmaIntegridad
+            };
+          }
+
+          checkout = new WidgetCheckout(payloadBase);
         } catch (errBase) {
           console.error('Error crítico al instanciar Wompi:', errBase);
           alert('Hubo un inconveniente al conectar con la pasarela de Wompi. Te transferiremos con nuestro canal de pagos en WhatsApp para atenderte de inmediato.');
@@ -3512,7 +3549,7 @@
     }
 
     // Ejecución de Pago para Empresa Pre-Registrada
-    function ejecutarPagoClienteEncontrado(e) {
+    async function ejecutarPagoClienteEncontrado(e) {
       e.preventDefault();
       if (!clienteEncontradoActual) return;
 
@@ -3538,7 +3575,7 @@
         doc: cleanDoc
       };
 
-      abrirPasarelaWompi(configBase, customerInfo, function () {
+      await abrirPasarelaWompi(configBase, customerInfo, function () {
         abrirFallbackWhatsAppCliente(cliente, email, tel);
       });
     }
@@ -3597,7 +3634,7 @@
       if (txtTotal) txtTotal.textContent = formato + ' COP';
     }
 
-    function ejecutarPagoWompi(e) {
+    async function ejecutarPagoWompi(e) {
       e.preventDefault();
 
       if (!pagoActual.monto || pagoActual.monto < 10000) {
@@ -3629,7 +3666,7 @@
         doc: doc
       };
 
-      abrirPasarelaWompi(configBase, customerInfo, function () {
+      await abrirPasarelaWompi(configBase, customerInfo, function () {
         abrirFallbackWhatsApp(nombre, doc, plat);
       });
     }
