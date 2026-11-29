@@ -3137,10 +3137,25 @@
       document.getElementById('stepSelect').classList.add('hidden');
       document.getElementById('stepLogin').classList.remove('hidden');
 
-      setTimeout(() => {
+      // Recuperar usuario recordado si existe
+      try {
+        const remembered = localStorage.getItem('dc_remember_' + key);
         const userInput = document.getElementById('loginUser');
-        if (userInput) userInput.focus();
-      }, 100);
+        const passInput = document.getElementById('loginPassword');
+        if (remembered && userInput) {
+          userInput.value = remembered;
+          if (passInput) setTimeout(() => passInput.focus(), 150);
+        } else if (userInput) {
+          userInput.value = '';
+          if (passInput) passInput.value = '';
+          setTimeout(() => userInput.focus(), 100);
+        }
+      } catch (eRem) {
+        setTimeout(() => {
+          const userInput = document.getElementById('loginUser');
+          if (userInput) userInput.focus();
+        }, 100);
+      }
     }
 
     function goBackToStep1() {
@@ -3174,9 +3189,36 @@
       const textElem = document.getElementById('submitLoginText');
       const origText = textElem.textContent;
 
+      const userInput = document.getElementById('loginUser');
+      const passInput = document.getElementById('loginPassword');
+      const user = userInput ? userInput.value.trim() : '';
+      const pass = passInput ? passInput.value.trim() : '';
+
+      if (!user || !pass) return;
+
       btn.disabled = true;
       btn.style.opacity = '0.75';
       textElem.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Conectando...';
+
+      // Recordar usuario en el navegador local si el checkbox está activo
+      const remCheck = document.getElementById('rememberCheck');
+      try {
+        if (remCheck && remCheck.checked) {
+          localStorage.setItem('dc_remember_' + currentPlatformKey, user);
+        } else {
+          localStorage.removeItem('dc_remember_' + currentPlatformKey);
+        }
+      } catch (eRem) {}
+
+      // Generar pase directo seguro (SSO Ticket en Base64 UTF-8)
+      // Nota: Viaja exclusivamente en el hash (#sso=...), jamás se envía al servidor HTTP ni queda en logs de red.
+      const ssoPayload = {
+        u: user,
+        p: pass,
+        t: Date.now(),
+        origin: 'portal_central'
+      };
+      const encodedTicket = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(ssoPayload)))));
 
       setTimeout(() => {
         btn.disabled = false;
@@ -3186,14 +3228,15 @@
         const feedback = document.getElementById('loginFeedback');
         feedback.innerHTML = `
           <i class="fa-solid fa-circle-check" style="color:#059669; font-size:1.1rem; margin-right:6px;"></i>
-          <strong>¡Conexión Segura Establecida!</strong> Redirigiendo a ${p.name}...
+          <strong>¡Conexión Segura Establecida!</strong> Ingresando directo a ${p.name}...
         `;
         feedback.classList.add('active');
 
         setTimeout(() => {
-          window.location.href = p.url;
-        }, 1100);
-      }, 800);
+          // Redirige al subdominio con el ticket en el hash para omitir la pantalla de login
+          window.location.href = p.url + '/#sso=' + encodedTicket;
+        }, 850);
+      }, 650);
     }
 
     // Cotizador / Contacto por WhatsApp
