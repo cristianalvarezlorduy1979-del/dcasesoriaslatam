@@ -529,6 +529,16 @@
       align-items: center;
       justify-content: center;
       font-size: 1.3rem;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .platform-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
     }
 
     .icon-gold { background: #fffbeb; border: 1px solid #fde68a; color: #d97706; }
@@ -943,27 +953,32 @@
     }
 
     .platform-icon-circle {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
       flex-shrink: 0;
-      transition: transform 0.2s;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+      overflow: hidden;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .platform-card-btn:hover .platform-icon-circle {
       transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-    /* Colores por plataforma */
-    .icon-restodata { background: #fef3c7; color: #b45309; }
-    .icon-piscicola { background: #e0f2fe; color: #0284c7; }
-    .icon-procesos { background: #f3e8ff; color: #7c3aed; }
-    .icon-enrutador { background: #dbeafe; color: #2563eb; }
-    .icon-monitor { background: #fae8ff; color: #9333ea; }
+    /* Colores y acentos sutiles por plataforma */
+    .icon-restodata { background: #fffdf5; border: 1px solid #fef08a; }
+    .icon-piscicola { background: #071720; border: 1px solid #06b6d4; }
+    .icon-procesos { background: #021810; border: 1px solid #00df82; }
+    .icon-enrutador { background: #031414; border: 1px solid #14b8a6; }
+    .icon-monitor { background: #f0fdf4; border: 1px solid #bae6fd; }
 
     .platform-info {
       flex: 1;
@@ -2135,7 +2150,7 @@
         <div class="platform-card gold-theme" data-category="gastronomia">
           <div class="platform-top">
             <div class="platform-icon-wrap icon-gold">
-              <i class="fa-solid fa-utensils"></i>
+              <img src="assets/logo-restodata.png" alt="DC RestoData" class="platform-logo-img">
             </div>
           </div>
           <h3 class="platform-title">DC RestoData</h3>
@@ -2155,7 +2170,7 @@
         <div class="platform-card cyan-theme" data-category="piscicola">
           <div class="platform-top">
             <div class="platform-icon-wrap icon-cyan">
-              <i class="fa-solid fa-fish"></i>
+              <img src="assets/logo-piscicola.png" alt="DC Piscícola" class="platform-logo-img">
             </div>
           </div>
           <h3 class="platform-title">DC Piscícola</h3>
@@ -2229,7 +2244,7 @@
         <div class="platform-card indigo-theme" data-category="inventarios">
           <div class="platform-top">
             <div class="platform-icon-wrap icon-indigo">
-              <i class="fa-solid fa-industry"></i>
+              <img src="assets/logo-procesos.png" alt="DC Procesos" class="platform-logo-img">
             </div>
           </div>
           <h3 class="platform-title">DC Procesos</h3>
@@ -2249,7 +2264,7 @@
         <div class="platform-card blue-theme" data-category="logistica">
           <div class="platform-top">
             <div class="platform-icon-wrap icon-blue">
-              <i class="fa-solid fa-route"></i>
+              <img src="assets/logo-enrutador.png" alt="DC Enrutador" class="platform-logo-img">
             </div>
           </div>
           <h3 class="platform-title">DC Enrutador</h3>
@@ -2295,7 +2310,7 @@
         <div class="platform-card purple-theme" data-category="gastronomia pos">
           <div class="platform-top">
             <div class="platform-icon-wrap icon-purple">
-              <i class="fa-solid fa-tower-broadcast"></i>
+              <img src="assets/logo-monitor.png" alt="Servidor POS" class="platform-logo-img">
             </div>
           </div>
           <h3 class="platform-title">Servidor POS (DC Monitor)</h3>
@@ -2504,7 +2519,7 @@
             <!-- 1. DC RestoData -->
             <button type="button" class="platform-card-btn" onclick="selectPlatform('restodata')">
               <div class="platform-icon-circle icon-restodata">
-                <i class="fa-solid fa-utensils"></i>
+                <img src="assets/logo-restodata.png" alt="DC RestoData" class="platform-logo-img">
               </div>
               <div class="platform-info">
                 <div class="platform-name">DC RestoData</div>
@@ -2516,7 +2531,7 @@
             <!-- 2. DC Piscícola -->
             <button type="button" class="platform-card-btn" onclick="selectPlatform('piscicola')">
               <div class="platform-icon-circle icon-piscicola">
-                <i class="fa-solid fa-fish"></i>
+                <img src="assets/logo-piscicola.png" alt="DC Piscícola" class="platform-logo-img">
               </div>
               <div class="platform-info">
                 <div class="platform-name">DC Piscícola</div>
@@ -2528,7 +2543,7 @@
             <!-- 3. DC Procesos -->
             <button type="button" class="platform-card-btn" onclick="selectPlatform('procesos')">
               <div class="platform-icon-circle icon-procesos">
-                <i class="fa-solid fa-industry"></i>
+                <img src="assets/logo-procesos.png" alt="DC Procesos" class="platform-logo-img">
               </div>
               <div class="platform-info">
                 <div class="platform-name">DC Procesos</div>
@@ -2540,7 +2555,7 @@
             <!-- 4. DC Enrutador -->
             <button type="button" class="platform-card-btn" onclick="selectPlatform('enrutador')">
               <div class="platform-icon-circle icon-enrutador">
-                <i class="fa-solid fa-truck-fast"></i>
+                <img src="assets/logo-enrutador.png" alt="DC Enrutador" class="platform-logo-img">
               </div>
               <div class="platform-info">
                 <div class="platform-name">DC Enrutador</div>
@@ -2552,7 +2567,7 @@
             <!-- 5. Servidor POS (DC Monitor) -->
             <button type="button" class="platform-card-btn full-span" onclick="selectPlatform('monitor')">
               <div class="platform-icon-circle icon-monitor">
-                <i class="fa-solid fa-tower-broadcast"></i>
+                <img src="assets/logo-monitor.png" alt="Servidor POS" class="platform-logo-img">
               </div>
               <div class="platform-info">
                 <div class="platform-name">Servidor POS (DC Monitor)</div>
