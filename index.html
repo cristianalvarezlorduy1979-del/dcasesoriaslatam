@@ -836,7 +836,7 @@
     .modal-brand-titles h3 {
       font-family: var(--font-heading);
       font-size: 1.15rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #0f172a;
       letter-spacing: 0.5px;
       line-height: 1.15;
@@ -845,7 +845,7 @@
     .modal-brand-titles p {
       font-family: var(--font-body);
       font-size: 0.70rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #b45309;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -895,7 +895,7 @@
     .step-intro h4 {
       font-family: var(--font-heading);
       font-size: 1.15rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #0f172a;
       margin-bottom: 4px;
       letter-spacing: -0.2px;
@@ -972,7 +972,7 @@
     .platform-name {
       font-family: var(--font-heading);
       font-size: 1.02rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #0f172a;
       margin-bottom: 2px;
       display: flex;
@@ -991,13 +991,13 @@
 
     .arrow-indicator {
       color: #94a3b8;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       transition: transform 0.2s, color 0.2s;
     }
 
     .platform-card-btn:hover .arrow-indicator {
       color: #0f172a;
-      transform: translateX(3px);
+      transform: translate(2px, -2px);
     }
 
     .direct-badge {
@@ -2493,11 +2493,11 @@
       <!-- Cuerpo del Modal -->
       <div class="modal-body">
         
-        <!-- ==================== PASO 1: SELECTOR DE PLATAFORMAS ==================== -->
+        <!-- Selector de Plataformas -->
         <div id="stepSelect" class="step-view">
           <div class="step-intro">
             <h4>Selecciona tu plataforma</h4>
-            <p>Ingresa tus credenciales directamente para acceder a tu panel cloud:</p>
+            <p>Selecciona la plataforma a la que deseas acceder para ingresar con tus credenciales:</p>
           </div>
 
           <div class="platform-cards-list">
@@ -2510,7 +2510,7 @@
                 <div class="platform-name">DC RestoData</div>
                 <div class="platform-sub">Auditoría, P&L y Costeo Gastronómico</div>
               </div>
-              <i class="fa-solid fa-chevron-right arrow-indicator"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator"></i>
             </button>
 
             <!-- 2. DC Piscícola -->
@@ -2522,7 +2522,7 @@
                 <div class="platform-name">DC Piscícola</div>
                 <div class="platform-sub">Biometrías y Rendimiento Acuícola</div>
               </div>
-              <i class="fa-solid fa-chevron-right arrow-indicator"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator"></i>
             </button>
 
             <!-- 3. DC Procesos -->
@@ -2534,7 +2534,7 @@
                 <div class="platform-name">DC Procesos</div>
                 <div class="platform-sub">Órdenes de Planta, Desposte y Mermas</div>
               </div>
-              <i class="fa-solid fa-chevron-right arrow-indicator"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator"></i>
             </button>
 
             <!-- 4. DC Enrutador -->
@@ -2546,99 +2546,22 @@
                 <div class="platform-name">DC Enrutador</div>
                 <div class="platform-sub">Armado y Optimización de Rutas</div>
               </div>
-              <i class="fa-solid fa-chevron-right arrow-indicator"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator"></i>
             </button>
 
-            <!-- 5. Servidor POS (DC Monitor) - Acceso Directo Inmediato -->
+            <!-- 5. Servidor POS (DC Monitor) -->
             <button type="button" class="platform-card-btn full-span" onclick="selectPlatform('monitor')">
               <div class="platform-icon-circle icon-monitor">
                 <i class="fa-solid fa-tower-broadcast"></i>
               </div>
               <div class="platform-info">
-                <div class="platform-name">
-                  Servidor POS (DC Monitor)
-                  <span class="direct-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Acceso Directo</span>
-                </div>
-                <div class="platform-sub">Agente POS & Conectividad en Tiempo Real (Ingreso inmediato)</div>
+                <div class="platform-name">Servidor POS (DC Monitor)</div>
+                <div class="platform-sub">Agente POS & Conectividad en Tiempo Real</div>
               </div>
-              <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator" style="font-size:0.85rem;"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator"></i>
             </button>
           </div>
         </div>
-
-        <!-- ==================== PASO 2: FORMULARIO DE LOGIN ==================== -->
-        <div id="stepLogin" class="step-view hidden">
-          <div class="login-step-wrapper">
-          
-          <div class="login-header-box">
-            <button type="button" class="back-btn" onclick="goBackToStep1()">
-              <i class="fa-solid fa-arrow-left"></i> Cambiar plataforma
-            </button>
-            <div class="active-platform-pill" id="activeSubdomainPill">
-              <i class="fa-solid fa-lock text-emerald"></i>
-              <span id="targetDomainText">restodata.dcasesoriaslatam.com</span>
-            </div>
-          </div>
-
-          <div class="login-title-row">
-            <div class="login-app-icon icon-restodata" id="loginAppIcon">
-              <i class="fa-solid fa-utensils" id="loginAppIconElem"></i>
-            </div>
-            <div class="login-title-text">
-              <h4 id="loginAppTitle">Ingreso a DC RestoData</h4>
-              <p id="loginAppSubtitle">Ingresa tus credenciales autorizadas</p>
-            </div>
-          </div>
-
-          <form id="loginForm" onsubmit="handlePlatformLogin(event)">
-            <div class="login-form-group">
-              <label class="login-form-label">Usuario o Correo Corporativo</label>
-              <div class="login-input-wrapper">
-                <i class="fa-solid fa-envelope login-input-icon"></i>
-                <input type="text" id="loginUser" class="login-form-input" placeholder="ejemplo@empresa.com" required>
-              </div>
-            </div>
-
-            <div class="login-form-group">
-              <label class="login-form-label">Contraseña</label>
-              <div class="login-input-wrapper">
-                <i class="fa-solid fa-lock login-input-icon"></i>
-                <input type="password" id="loginPassword" class="login-form-input" placeholder="••••••••••••" required>
-                <button type="button" class="toggle-pass-btn" onclick="togglePassVisibility()" title="Mostrar u ocultar contraseña">
-                  <i class="fa-solid fa-eye" id="eyeIcon"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="login-form-options">
-              <label class="remember-me">
-                <input type="checkbox" checked id="rememberCheck">
-                <span>Recordar usuario</span>
-              </label>
-              <a href="https://wa.me/573165443285?text=Hola%20DC%20Asesor%C3%ADas,%20necesito%20ayuda%20para%20recuperar%20mi%20contrase%C3%B1a" target="_blank" style="color:var(--text-muted); text-decoration:none; font-size:0.78rem;">
-                ¿Olvidaste tu clave?
-              </a>
-            </div>
-
-            <button type="submit" class="login-submit-btn btn-theme-restodata" id="submitLoginBtn">
-              <i class="fa-solid fa-right-to-bracket"></i>
-              <span id="submitLoginText">Ingresar a DC RestoData</span>
-            </button>
-          </form>
-
-          <!-- Feedback de estado -->
-          <div class="login-feedback" id="loginFeedback">
-            <i class="fa-solid fa-circle-check"></i>
-            <span id="feedbackText">¡Acceso concedido! Conectando con tu panel...</span>
-          </div>
-
-          <div class="direct-link-row">
-            ¿Prefieres abrir directamente en otra ventana?
-            <a href="#" id="directUrlLink" target="_blank">Abrir en enlace directo →</a>
-          </div>
-
-          </div><!-- /.login-step-wrapper -->
-        </div><!-- /#stepLogin -->
 
       </div>
 
@@ -3082,20 +3005,13 @@
       }
     };
 
-    let currentPlatformKey = 'restodata';
-
-    // Modal de Acceso
+    // Modal de Acceso a Clientes (Lanzador Directo)
     function openModal() {
-      const modalBox = document.querySelector('.modal-content');
-      if (modalBox) modalBox.classList.remove('mode-login');
       document.getElementById('modalAcceso').classList.add('active');
-      goBackToStep1();
     }
 
     function closeModal() {
       document.getElementById('modalAcceso').classList.remove('active');
-      const modalBox = document.querySelector('.modal-content');
-      if (modalBox) modalBox.classList.remove('mode-login');
     }
 
     function cerrarModalFondo(event) {
@@ -3105,141 +3021,10 @@
     }
 
     function selectPlatform(key) {
-      // Servidor POS (DC Monitor) es acceso directo sin formulario de login
-      if (key === 'monitor') {
-        window.open(PLATFORMS.monitor.url, '_blank');
-        closeModal();
-        return;
-      }
-
-      currentPlatformKey = key;
       const p = PLATFORMS[key];
       if (!p) return;
-
-      // Activar modo login compacto
-      const modalBox = document.querySelector('.modal-content');
-      if (modalBox) modalBox.classList.add('mode-login');
-
-      document.getElementById('targetDomainText').textContent = p.domain;
-      document.getElementById('loginAppTitle').textContent = 'Ingreso a ' + p.name;
-      document.getElementById('loginAppSubtitle').textContent = p.sub;
-      document.getElementById('submitLoginText').textContent = 'Ingresar a ' + p.name;
-      document.getElementById('directUrlLink').href = p.url;
-
-      const iconBox = document.getElementById('loginAppIcon');
-      iconBox.className = 'login-app-icon ' + p.themeClass;
-      document.getElementById('loginAppIconElem').className = p.iconClass;
-
-      const submitBtn = document.getElementById('submitLoginBtn');
-      submitBtn.className = 'login-submit-btn ' + p.btnClass;
-
-      document.getElementById('loginFeedback').classList.remove('active');
-      document.getElementById('stepSelect').classList.add('hidden');
-      document.getElementById('stepLogin').classList.remove('hidden');
-
-      // Recuperar usuario recordado si existe
-      try {
-        const remembered = localStorage.getItem('dc_remember_' + key);
-        const userInput = document.getElementById('loginUser');
-        const passInput = document.getElementById('loginPassword');
-        if (remembered && userInput) {
-          userInput.value = remembered;
-          if (passInput) setTimeout(() => passInput.focus(), 150);
-        } else if (userInput) {
-          userInput.value = '';
-          if (passInput) passInput.value = '';
-          setTimeout(() => userInput.focus(), 100);
-        }
-      } catch (eRem) {
-        setTimeout(() => {
-          const userInput = document.getElementById('loginUser');
-          if (userInput) userInput.focus();
-        }, 100);
-      }
-    }
-
-    function goBackToStep1() {
-      const modalBox = document.querySelector('.modal-content');
-      if (modalBox) modalBox.classList.remove('mode-login');
-      const stepLogin = document.getElementById('stepLogin');
-      const stepSelect = document.getElementById('stepSelect');
-      if (stepLogin) stepLogin.classList.add('hidden');
-      if (stepSelect) stepSelect.classList.remove('hidden');
-      const feedback = document.getElementById('loginFeedback');
-      if (feedback) feedback.classList.remove('active');
-    }
-
-    function togglePassVisibility() {
-      const input = document.getElementById('loginPassword');
-      const icon = document.getElementById('eyeIcon');
-      if (!input || !icon) return;
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.className = 'fa-solid fa-eye-slash';
-      } else {
-        input.type = 'password';
-        icon.className = 'fa-solid fa-eye';
-      }
-    }
-
-    function handlePlatformLogin(e) {
-      e.preventDefault();
-      const p = PLATFORMS[currentPlatformKey];
-      const btn = document.getElementById('submitLoginBtn');
-      const textElem = document.getElementById('submitLoginText');
-      const origText = textElem.textContent;
-
-      const userInput = document.getElementById('loginUser');
-      const passInput = document.getElementById('loginPassword');
-      const user = userInput ? userInput.value.trim() : '';
-      const pass = passInput ? passInput.value.trim() : '';
-
-      if (!user || !pass) return;
-
-      btn.disabled = true;
-      btn.style.opacity = '0.75';
-      textElem.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Conectando...';
-
-      // Recordar usuario en el navegador local si el checkbox está activo
-      const remCheck = document.getElementById('rememberCheck');
-      try {
-        if (remCheck && remCheck.checked) {
-          localStorage.setItem('dc_remember_' + currentPlatformKey, user);
-        } else {
-          localStorage.removeItem('dc_remember_' + currentPlatformKey);
-        }
-      } catch (eRem) {}
-
-      // Generar pase directo seguro en Cookie de Dominio Compartido (.dcasesoriaslatam.com)
-      // La cookie viaja de forma invisible y segura entre subdominios sin alterar la barra de direcciones
-      // y sin activar heurísticas de navegadores (Chrome Safe Browsing).
-      const ssoPayload = {
-        u: user,
-        p: pass,
-        t: Date.now()
-      };
-      const encodedTicket = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(ssoPayload)))));
-      const isHttps = window.location.protocol === 'https:';
-      const rootDomain = window.location.hostname.includes('dcasesoriaslatam.com') ? '; domain=.dcasesoriaslatam.com' : '';
-      document.cookie = `dc_sso_ticket=${encodedTicket}; path=/${rootDomain}; max-age=60; SameSite=Lax${isHttps ? '; Secure' : ''}`;
-
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        textElem.textContent = origText;
-
-        const feedback = document.getElementById('loginFeedback');
-        feedback.innerHTML = `
-          <i class="fa-solid fa-circle-check" style="color:#059669; font-size:1.1rem; margin-right:6px;"></i>
-          <strong>¡Conexión Segura Establecida!</strong> Ingresando directo a ${p.name}...
-        `;
-        feedback.classList.add('active');
-
-        setTimeout(() => {
-          // Redirección con URL 100% limpia sin fragmentos ni hashes en la barra de direcciones
-          window.location.href = p.url;
-        }, 850);
-      }, 650);
+      window.open(p.url, '_blank');
+      closeModal();
     }
 
     // Cotizador / Contacto por WhatsApp
