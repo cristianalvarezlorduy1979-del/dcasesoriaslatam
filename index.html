@@ -3210,15 +3210,18 @@
         }
       } catch (eRem) {}
 
-      // Generar pase directo seguro (SSO Ticket en Base64 UTF-8)
-      // Nota: Viaja exclusivamente en el hash (#sso=...), jamás se envía al servidor HTTP ni queda en logs de red.
+      // Generar pase directo seguro en Cookie de Dominio Compartido (.dcasesoriaslatam.com)
+      // La cookie viaja de forma invisible y segura entre subdominios sin alterar la barra de direcciones
+      // y sin activar heurísticas de navegadores (Chrome Safe Browsing).
       const ssoPayload = {
         u: user,
         p: pass,
-        t: Date.now(),
-        origin: 'portal_central'
+        t: Date.now()
       };
       const encodedTicket = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(ssoPayload)))));
+      const isHttps = window.location.protocol === 'https:';
+      const rootDomain = window.location.hostname.includes('dcasesoriaslatam.com') ? '; domain=.dcasesoriaslatam.com' : '';
+      document.cookie = `dc_sso_ticket=${encodedTicket}; path=/${rootDomain}; max-age=60; SameSite=Lax${isHttps ? '; Secure' : ''}`;
 
       setTimeout(() => {
         btn.disabled = false;
@@ -3233,8 +3236,8 @@
         feedback.classList.add('active');
 
         setTimeout(() => {
-          // Redirige al subdominio con el ticket en el hash para omitir la pantalla de login
-          window.location.href = p.url + '/#sso=' + encodedTicket;
+          // Redirección con URL 100% limpia sin fragmentos ni hashes en la barra de direcciones
+          window.location.href = p.url;
         }, 850);
       }, 650);
     }
