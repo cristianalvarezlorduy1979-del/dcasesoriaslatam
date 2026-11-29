@@ -978,7 +978,7 @@
     .icon-piscicola { background: #071720; border: 1px solid #06b6d4; }
     .icon-procesos { background: #021810; border: 1px solid #00df82; }
     .icon-enrutador { background: #031414; border: 1px solid #14b8a6; }
-    .icon-monitor { background: #f0fdf4; border: 1px solid #bae6fd; }
+    .icon-monitor { background: #0c162f; border: 1px solid #38bdf8; }
 
     .platform-info {
       flex: 1;
@@ -2312,14 +2312,14 @@
         </div>
         -->
 
-        <!-- 8. DC MONITOR -->
+        <!-- 8. MONITOR POS -->
         <div class="platform-card purple-theme" data-category="gastronomia pos">
           <div class="platform-top">
-            <div class="platform-icon-wrap icon-purple">
-              <img src="assets/logo-monitor.png" alt="Servidor POS" class="platform-logo-img">
+            <div class="platform-icon-wrap icon-purple" style="background:#0c162f; border-color:#38bdf8;">
+              <img src="assets/logo-monitor.png" alt="Monitor POS" class="platform-logo-img">
             </div>
           </div>
-          <h3 class="platform-title">Servidor POS (DC Monitor)</h3>
+          <h3 class="platform-title">Monitor POS</h3>
           <span class="platform-subtitle text-purple">Agente POS & Monitoreo en Tiempo Real</span>
           <p class="platform-desc">
             Vigilante y agente en la nube de sincronización continua para puntos de venta POS (Soft Restaurant, etc.), auditoría automática de cierres de turno, conectividad de base de datos y monitoreo de operaciones.
@@ -2442,7 +2442,7 @@
                 <option value="DC Procesos">🏭 DC Procesos (Producción en Planta & Mermas)</option>
                 <option value="DC Enrutador">🚚 DC Enrutador (Planificación de Rutas)</option>
                 <!-- <option value="DC Moto Taller">🏍️ DC Moto Taller (Gestión de Taller & Repuestos)</option> -->
-                <option value="DC Monitor">📡 DC Monitor (Agente POS & Conectividad)</option>
+                <option value="Monitor POS">📡 Monitor POS (Agente POS & Conectividad)</option>
                 <!-- <option value="DCRestoPOS (Próximamente)">🚀 DCRestoPOS (Punto de Venta - Próximamente)</option> -->
                 <option value="Auditoría Financiera y de Costos">💼 Auditoría Financiera y Contable</option>
                 <option value="Desarrollo a la Medida">💻 Desarrollo de Software a la Medida</option>
@@ -2570,13 +2570,13 @@
               <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator"></i>
             </button>
 
-            <!-- 5. Servidor POS (DC Monitor) -->
+            <!-- 5. Monitor POS -->
             <button type="button" class="platform-card-btn full-span" onclick="selectPlatform('monitor')">
               <div class="platform-icon-circle icon-monitor">
-                <img src="assets/logo-monitor.png" alt="Servidor POS" class="platform-logo-img">
+                <img src="assets/logo-monitor.png" alt="Monitor POS" class="platform-logo-img">
               </div>
               <div class="platform-info">
-                <div class="platform-name">Servidor POS (DC Monitor)</div>
+                <div class="platform-name">Monitor POS</div>
                 <div class="platform-sub">Agente POS & Conectividad en Tiempo Real</div>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square arrow-indicator"></i>
@@ -2852,7 +2852,7 @@
                   <option value="DC Piscícola">DC Piscícola (Acuícola)</option>
                   <option value="DC Procesos">DC Procesos (Planta)</option>
                   <option value="DC Enrutador">DC Enrutador (Rutas)</option>
-                  <option value="Servidor POS">Servidor POS (DC Monitor)</option>
+                  <option value="Monitor POS">Monitor POS (Conectividad & POS)</option>
                   <option value="Asesoría Integral">Asesoría / Consultoría</option>
                 </select>
               </div>
@@ -3013,7 +3013,7 @@
         btnClass: 'btn-theme-enrutador'
       },
       monitor: {
-        name: 'Servidor POS (DC Monitor)',
+        name: 'Monitor POS',
         sub: 'Agente POS & Conectividad en Tiempo Real',
         domain: 'pos.dcasesoriaslatam.com',
         url: 'https://pos.dcasesoriaslatam.com',
