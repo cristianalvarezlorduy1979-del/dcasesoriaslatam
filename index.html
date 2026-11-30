@@ -2727,7 +2727,7 @@
           <p class="plan-desc">Control operativo y auditoría diaria de ventas, formas de pago y costos de compras.</p>
           <div class="plan-price-wrap">
             <span class="plan-currency">$</span>
-            <span class="plan-price" id="price-basico">800.000</span>
+            <span class="plan-price" id="price-basico">250.000</span>
             <span class="plan-period">/ mes</span>
           </div>
 
@@ -2791,7 +2791,7 @@
           <p class="plan-desc">Para restaurantes que necesitan inteligencia gerencial y auditoría P&L mes a mes.</p>
           <div class="plan-price-wrap">
             <span class="plan-currency">$</span>
-            <span class="plan-price" id="price-estandar">1'000.000</span>
+            <span class="plan-price" id="price-estandar">300.000</span>
             <span class="plan-period">/ mes</span>
           </div>
 
@@ -2856,7 +2856,7 @@
           <p class="plan-desc">La suite gastronómica más avanzada con estandarización culinaria y cotizador de platos.</p>
           <div class="plan-price-wrap">
             <span class="plan-currency" style="color: var(--accent-gold);">$</span>
-            <span class="plan-price" id="price-pro" style="color: var(--accent-gold);">1'200.000</span>
+            <span class="plan-price" id="price-pro" style="color: var(--accent-gold);">350.000</span>
             <span class="plan-period">/ mes</span>
           </div>
 
@@ -4023,6 +4023,99 @@
     function abrirFallbackWhatsApp(nombre, doc, plat) {
       const msg = `Hola DC Asesorías, acabo de gestionar mi pago de *${pagoActual.concepto}* para la plataforma *${plat}* por valor de *$${pagoActual.monto.toLocaleString('es-CO')} COP*. Cliente: *${nombre}* (NIT: ${doc}).`;
       window.open(`https://wa.me/573165443285?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // LÓGICA DE CÁLCULO DE PLANES Y COMBOS RESTODATA
+    // =========================================================================
+    const BASE_PLAN_PRICES = {
+      basico: 250000,
+      estandar: 300000,
+      pro: 350000
+    };
+
+    const ADDON_PRICING_RULES = {
+      procesosBase: 150000,
+      monitorBase: 120000,
+      singleDiscount: 20000,     // Ahorro al llevar 1 adicional
+      suiteDiscountPerItem: 30000 // Ahorro por plataforma en Suite Completa ($60.000 total)
+    };
+
+    function recalculateCombo(planKey) {
+      const isProc = document.getElementById('addon-proc-' + planKey)?.checked || false;
+      const isMon = document.getElementById('addon-mon-' + planKey)?.checked || false;
+      const discountBanner = document.getElementById('combo-discount-' + planKey);
+      const priceEl = document.getElementById('price-' + planKey);
+      const tagProc = document.getElementById('tag-proc-' + planKey);
+      const tagMon = document.getElementById('tag-mon-' + planKey);
+      const btnEl = document.getElementById('btn-order-' + planKey);
+
+      const basePrice = BASE_PLAN_PRICES[planKey] || 250000;
+      let addTotal = 0;
+      let discountText = '';
+      let isFullCombo = (isProc && isMon);
+
+      if (isFullCombo) {
+        // SUITE COMPLETA: $30.000 desc cada uno ($60.000 total)
+        const pFinal = ADDON_PRICING_RULES.procesosBase - ADDON_PRICING_RULES.suiteDiscountPerItem; // $120.000
+        const mFinal = ADDON_PRICING_RULES.monitorBase - ADDON_PRICING_RULES.suiteDiscountPerItem;   // $90.000
+        addTotal = pFinal + mFinal; // $210.000
+
+        if (tagProc) tagProc.textContent = '+ $120.000 (-$30k)';
+        if (tagMon) tagMon.textContent = '+ $90.000 (-$30k)';
+        discountText = '<strong>¡Suite Total Completa Activada!</strong> <span>Ahorras $60.000/mes ($30k en Procesos + $30k en Monitor POS)</span>';
+      } else if (isProc) {
+        // SOLO PROCESOS: $20.000 desc ($130.000)
+        const pFinal = ADDON_PRICING_RULES.procesosBase - ADDON_PRICING_RULES.singleDiscount;
+        addTotal = pFinal;
+        if (tagProc) tagProc.textContent = '+ $130.000 (-$20k)';
+        if (tagMon) tagMon.textContent = '+ $100.000';
+        discountText = '<strong>¡Descuento Combo Aplicado!</strong> <span>Ahorras $20.000/mes en DC Procesos</span>';
+      } else if (isMon) {
+        // SOLO MONITOR POS: $20.000 desc ($100.000)
+        const mFinal = ADDON_PRICING_RULES.monitorBase - ADDON_PRICING_RULES.singleDiscount;
+        addTotal = mFinal;
+        if (tagProc) tagProc.textContent = '+ $130.000';
+        if (tagMon) tagMon.textContent = '+ $100.000 (-$20k)';
+        discountText = '<strong>¡Descuento Combo Aplicado!</strong> <span>Ahorras $20.000/mes en Monitor POS</span>';
+      } else {
+        if (tagProc) tagProc.textContent = '+ $130.000';
+        if (tagMon) tagMon.textContent = '+ $100.000';
+      }
+
+      if (discountBanner) {
+        if (isProc || isMon) {
+          discountBanner.style.display = 'flex';
+          discountBanner.innerHTML = '<i class="fa-solid fa-fire text-emerald-600"></i><div>' + discountText + '</div>';
+        } else {
+          discountBanner.style.display = 'none';
+        }
+      }
+
+      const finalPrice = basePrice + addTotal;
+      if (priceEl) {
+        priceEl.textContent = finalPrice.toLocaleString('es-CO');
+      }
+
+      // Actualizar botón y enlace de WhatsApp
+      let planTitle = planKey === 'basico' ? 'Plan Básico' : (planKey === 'estandar' ? 'Plan Estándar' : 'Plan Pro');
+      let comboText = '';
+      if (isFullCombo) {
+        comboText = ' + DC Procesos + Monitor POS (Suite Completa)';
+      } else if (isProc) {
+        comboText = ' + DC Procesos';
+      } else if (isMon) {
+        comboText = ' + Monitor POS';
+      }
+
+      if (btnEl) {
+        const btnSpan = btnEl.querySelector('span');
+        if (btnSpan) {
+          btnSpan.textContent = comboText ? ('Elegir Combo ($ ' + finalPrice.toLocaleString('es-CO') + ')') : ('Elegir ' + planTitle);
+        }
+        const msg = encodeURIComponent('Hola DC Asesorías, me interesa contratar ' + planTitle + comboText + ' por un valor de $ ' + finalPrice.toLocaleString('es-CO') + ' COP/mes.');
+        btnEl.href = 'https://wa.me/573165443285?text=' + msg;
+      }
     }
 
     // Cerrar modales con tecla ESC
